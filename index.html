@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrea Ceol | Infrastruttura IT per il vostro ufficio</title>
+<meta name="claude:search" content="Landing page di Andrea Ceol, system administrator: una pagina divisa tra sistemi e codice, con un confine da trascinare tra lo schema di rete e la sua descrizione in codice. Presenta progetti, servizi e contatti. Fondo scuro, bordeaux e rosa.">
+<meta name="description" content="Progetto, installo e gestisco l'infrastruttura IT del vostro nuovo ufficio: reti, server, storage, sicurezza e AI privata.">
+<meta name="theme-color" content="#120d13">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<header class="top">
+  <a class="brand" href="#inizio">ceolab</a>
+  <nav aria-label="Principale"><a href="#lati">I due lati</a><a href="#servizi">Servizi</a><a href="#contatti" class="cta-s">Contatti</a></nav>
+</header>
+<main id="contenuto">
+<section class="hero" id="inizio">
+  <h1>Progetto, installo e gestisco l'infrastruttura IT del <em>vostro nuovo ufficio</em>.</h1>
+  <div class="hero-side">
+    <p>Sono Andrea Ceol, system administrator. Costruisco la rete e i server, e scrivo il software che ci gira sopra.</p>
+    <a class="cta" href="#contatti">Richiedi un sopralluogo</a>
+  </div>
+</section>
+
+<section class="stage" id="stage" aria-label="Lo stesso ufficio visto come rete e come codice">
+  <div class="layer code" aria-hidden="true">
+    <span class="tag">Codice</span>
+<pre><i># lo stesso ufficio, descritto in codice</i>
+<b>ufficio</b>:
+  <b>rete</b>:
+    vlan: [<u>uffici</u>, <u>ospiti</u>, <u>server</u>]
+    vpn: <u>cifrata</u>
+    porte_esposte: <u>0</u>
+  <b>cluster</b>:
+    piattaforma: <u>proxmox-ve</u>
+    storage: <u>replicato</u>
+    failover: <u>automatico</u>
+  <b>backup</b>:
+    pianificazione: <u>automatica</u>
+  <b>ai</b>:
+    dove: <u>server in sede</u>
+    cloud_esterni: <u>nessuno</u></pre>
+  </div>
+  <div class="layer sys" aria-hidden="true">
+    <span class="tag">Sistemi</span>
+    <svg viewBox="110 20 980 486" preserveAspectRatio="xMidYMid meet">
+      <g class="wire">
+        <path d="M600 92V170"/><path d="M600 222V270H250V330"/><path d="M600 222V330"/><path d="M600 222V270H950V330"/>
+        <path d="M530 382V440"/><path d="M670 382V440"/><path d="M530 412H670"/>
+      </g>
+      <g class="pulse">
+        <path d="M600 92V170"/><path d="M600 222V270H250V330"/><path d="M600 222V330"/><path d="M600 222V270H950V330"/>
+      </g>
+      <g class="node">
+        <rect x="510" y="40" width="180" height="52" rx="6"/><text x="600" y="72">VPN cifrata</text>
+        <rect x="490" y="170" width="220" height="52" rx="6"/><text x="600" y="202">Rete e VLAN</text>
+        <rect x="150" y="330" width="200" height="52" rx="6"/><text x="250" y="362">Postazioni</text>
+        <rect class="hot" x="470" y="330" width="260" height="52" rx="6"/><text x="600" y="362">Cluster Proxmox VE</text>
+        <rect x="850" y="330" width="200" height="52" rx="6"/><text x="950" y="362">AI privata</text>
+        <rect x="430" y="440" width="160" height="46" rx="6"/><text x="510" y="469">Storage</text>
+        <rect x="610" y="440" width="160" height="46" rx="6"/><text x="690" y="469">Backup</text>
+      </g>
+    </svg>
+  </div>
+  <div class="seam" aria-hidden="true"><span></span></div>
+  <input id="seam" type="range" min="0" max="100" value="50" aria-label="Sposta il confine tra sistemi e codice">
+</section>
+<p class="hint"><span>Trascina il confine: è</span><span>È</span> lo stesso ufficio, disegnato come rete e scritto come codice.</p>
+
+<section class="sides" id="lati">
+  <article>
+    <h2>Il lato sistemi</h2>
+    <h3>HomeLab, il mio datacenter self-hosted</h3>
+    <p>Un server Proxmox VE progettato e assemblato da me, con backup automatici e accesso remoto cifrato senza esporre porte su Internet.</p>
+    <dl><div><dt>Servizi attivi</dt><dd>una quindicina</dd></div><div><dt>Pool ZFS</dt><dd>tre, su controller HBA</dd></div><div><dt>Backup</dt><dd>Proxmox Backup Server</dd></div></dl>
+    <h3>Reparto IT di De Rigo Vision</h3>
+    <p>In un gruppo da circa 3.400 dipendenti: provisioning delle postazioni, Active Directory, migrazioni VLAN, VPN, Windows Server e Hyper‑V.</p>
+  </article>
+  <article class="r">
+    <h2>Il lato codice</h2>
+    <h3>BusItinera, gestionale per l'autotrasporto</h3>
+    <p>Una web application per aziende di trasporto persone, che riunisce in un posto solo preventivi, viaggi, mezzi, autisti e fatture. L'ho progettata, sviluppata e messa in produzione interamente io.</p>
+    <dl><div><dt>Agenda</dt><dd>niente doppie prenotazioni</dd></div><div><dt>Autisti</dt><dd>viaggi sul telefono</dd></div><div><dt>Fatture</dt><dd>elettroniche, FatturaPA</dd></div></dl>
+    <p>Per voi significa un progetto portato dall'idea alla consegna, non solo il singolo pezzo di hardware.</p>
+    <a class="link" href="https://busitinera.it" rel="noopener">Visita busitinera.it</a>
+  </article>
+</section>
+
+<section class="services" id="servizi">
+  <h2>Cosa posso fare nel vostro ufficio</h2>
+  <ul>
+    <li><h3>Networking</h3><p>VLAN, Wi‑Fi, VPN e accesso remoto sicuro per sedi e smart working.</p></li>
+    <li><h3>Server e virtualizzazione</h3><p>Macchine su misura, Proxmox VE o Hyper‑V, Windows Server, Active Directory.</p></li>
+    <li><h3>NAS e storage</h3><p>Volumi condivisi, permessi per reparto, backup automatici e ripristino.</p></li>
+    <li><h3>Cluster e alta disponibilità</h3><p>Più nodi, storage replicato e failover automatico: il guasto di una macchina non ferma l'ufficio.</p></li>
+    <li><h3>Endpoint e sicurezza</h3><p>Provisioning delle postazioni, gestione delle utenze, cifratura dei dischi.</p></li>
+    <li><h3>AI privata in sede</h3><p>Legge e interroga i documenti aziendali sul vostro server. Nessun file esce dalla rete interna.</p></li>
+  </ul>
+</section>
+
+<section class="contact" id="contatti">
+  <img src="assets/andrea-ceol.jpg" width="560" height="560" alt="Ritratto di Andrea Ceol" loading="lazy">
+  <div>
+    <h2>Partiamo da un sopralluogo.</h2>
+    <p>Vengo a vedere gli spazi e vi preparo una proposta senza impegno.</p>
+    <p class="ways"><a class="cta" href="mailto:ceolandrea006@gmail.com">ceolandrea006@gmail.com</a><a class="link" href="tel:+393274997730">+39 327 499 7730</a></p>
+    <p class="edu">Classe 2006. Frequento il corso ITS per System Administrator all'ITS Alto Adriatico di Pordenone.</p>
+  </div>
+</section>
+</main>
+<footer><span>Andrea Ceol</span><span>System Administrator, reti e infrastrutture</span></footer>
+<script src="main.js"></script>
+</body>
+</html>
