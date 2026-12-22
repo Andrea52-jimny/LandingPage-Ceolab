@@ -43,7 +43,7 @@ a:hover{color:#ff93aa}
 .fx path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .pkg path{stroke:#fff;stroke-dasharray:6 64}
 .pk{animation:pk 2.6s linear infinite}
-.ac{mix-blend-mode:screen}
+.fx{isolation:auto}
 .sp{opacity:0;animation:spento 2.3s steps(1) infinite}
 .ac{animation:acceso 2.3s steps(1) infinite}
 .l0{animation-duration:1.3s}.l1{animation-duration:1.9s;animation-delay:-.7s}.l2{animation-duration:2.7s;animation-delay:-1.1s}.l3{animation-duration:3.7s;animation-delay:-2s}.l4{animation:none}
@@ -59,34 +59,17 @@ a:hover{color:#ff93aa}
 .nv{width:100%;flex-wrap:nowrap!important;justify-content:space-between!important;gap:8px!important;font-size:14px!important}
 .nv .ctaz{padding:10px 13px!important}
 }
-.rif path,.sim path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.rif path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .sagome{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fo{pointer-events:all;fill:rgba(255,143,166,.12);stroke:#ff8fa6;stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .2s}
 .fo:hover{opacity:1}
 .rif .bo{stroke:#ff8fa6;stroke-width:1.8;fill:rgba(255,143,166,.1);filter:drop-shadow(0 0 6px rgba(240,112,140,.9))}
 .rif .ca{stroke:#ffd0da;stroke-width:3;stroke-dasharray:10 8;filter:drop-shadow(0 0 5px #f0708c);animation:scorre .7s linear infinite}
 @keyframes scorre{to{stroke-dashoffset:-18}}
-.sim .vo{stroke-dasharray:9 200;stroke-dashoffset:10;animation:vola 1.5s cubic-bezier(.4,0,.5,1) forwards}
-.sim .rv{animation-direction:reverse;animation-fill-mode:both}
-.sim .vo.a{stroke-width:11;opacity:.4}.sim .vo.b{stroke-width:4.5}
-.sim .trac{stroke-width:2;opacity:.55}
-@keyframes vola{to{stroke-dashoffset:-101}}
-.sim .ko{fill:rgba(10,5,10,.72);stroke:#ff4d5e;stroke-width:2;stroke-dasharray:6 5}
-.sim .ok{fill:rgba(77,255,151,.13);stroke:#4dff97;stroke-width:2;filter:drop-shadow(0 0 7px rgba(77,255,151,.8));animation:entra .5s both}
-.sim .su{fill:rgba(124,192,255,.14);stroke:#9bd0ff;stroke-width:2;filter:drop-shadow(0 0 7px rgba(124,192,255,.8));animation:entra .5s both}
-.sim .lr{stroke:#ff4d5e;stroke-width:4;animation:acceso 1.3s steps(1) infinite}
-@keyframes entra{from{opacity:0}}
 .ferma *{animation-play-state:paused!important}
 .ang{position:absolute;inset:12px;pointer-events:none;opacity:0;transform:scale(1.04);transition:opacity .25s,transform .35s;background:linear-gradient(#f0708c,#f0708c) 0 0/18px 2px,linear-gradient(#f0708c,#f0708c) 0 0/2px 18px,linear-gradient(#f0708c,#f0708c) 100% 0/18px 2px,linear-gradient(#f0708c,#f0708c) 100% 0/2px 18px,linear-gradient(#f0708c,#f0708c) 0 100%/18px 2px,linear-gradient(#f0708c,#f0708c) 0 100%/2px 18px,linear-gradient(#f0708c,#f0708c) 100% 100%/18px 2px,linear-gradient(#f0708c,#f0708c) 100% 100%/2px 18px;background-repeat:no-repeat}
-.mini:hover .ang,.mini.attiva .ang{opacity:1;transform:none}
-.hud{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:flex-end;justify-content:flex-end;gap:8px;pointer-events:none}
-.hud p{margin:0 auto 0 0;padding:9px 13px;border-radius:7px;background:#0c080e;color:#f6eff3;font:500 14px/1.4 Inter,system-ui,sans-serif}
-.hud p:empty{display:none}
-.simula{box-sizing:border-box;min-height:44px;flex:none;padding:0 15px;border:1px solid #f0708c;border-radius:7px;background:#1b141c;color:#f6eff3;font:500 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer;pointer-events:auto;transition:background .2s,color .2s}
-.simula:hover,.simula[data-va="si"]{background:#f0708c;color:#21070f}
-.simula::before{content:"";display:inline-block;margin-right:9px;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
-.simula[data-va="si"]::before{border:0;width:9px;height:9px;background:currentColor}
-@media (prefers-reduced-motion: reduce){.rif .ca,.sim path{animation:none!important}.sim .vo{stroke-dasharray:none;stroke-dashoffset:0}.ang{transition:none}}
+.mini:hover .ang{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.rif .ca{animation:none!important}.ang{transition:none}}
 </style>
 </head>
 <body>
@@ -256,6 +239,6 @@ a:hover{color:#ff93aa}
     <span><a href="https://busitinera.it" rel="noopener">busitinera.it</a></span>
   </footer>
 </div>
-<script src="assets/plastico.js?v=7c2c9146"></script>
+<script src="assets/plastico.js?v=d7adf2ea"></script>
 </body>
 </html>
