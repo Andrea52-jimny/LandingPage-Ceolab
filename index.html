@@ -216,12 +216,6 @@ a:hover{color:#7cc4ff}
 .ctaz:hover{filter:brightness(1.08)}
 @media (prefers-reduced-motion: reduce){.lift{transition:none}.lift:hover{transform:none}}
 .mon{padding:clamp(48px,6vw,96px) clamp(20px,4vw,56px);border-bottom:1px solid #2c3747}
-.mon-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:36px}
-.mon-g a{display:block;color:inherit;text-decoration:none;border:1px solid #2c3747;border-radius:10px;background:#1b141c;overflow:hidden}
-.mon-g a:first-child{grid-column:1/-1}
-.mon-g img{display:block;width:100%;height:auto;border-bottom:1px solid #2c3747}
-.mon-g span{display:block;padding:14px 18px;font-size:15px;color:#a9b8c9}
-.mon-g b{color:#f6eff3;font-weight:600}
 .mon-t{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px clamp(24px,3vw,48px);margin-bottom:36px}
 .mon-t h3{margin:0 0 8px;font-family:Sora,sans-serif;font-weight:600;font-size:19px;line-height:1.35}
 .mon-t p{margin:0;font-size:16px;color:#a9b8c9}
@@ -231,7 +225,6 @@ a:hover{color:#7cc4ff}
 .apri:focus-visible{outline-offset:-4px}
 .apri span{position:absolute;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);background:#3fa9ff;color:#04162b;font-weight:600;padding:12px 20px;border-radius:7px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion: reduce){.apri img{transition:none}.apri:hover img{transform:none}}
-@media (max-width:640px){.mon-g{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -331,7 +324,7 @@ a:hover{color:#7cc4ff}
       </div>
     </article>
     <article style="flex:1 1 440px;min-width:0;background:#eadfe4;color:#15202d">
-      <div class="mini" data-m="autisti" style="width:100%;aspect-ratio:1026/586"><div class="in" style="position:absolute;inset:0"><img src="assets/autisti.jpg" width="1026" height="586" alt="Un autobus, il telefono con i viaggi del giorno, il database e i container in miniatura" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><svg class="fx" viewBox="0 0 1000 571" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="pkg" stroke-width="5"><path class="pk" d="M469.3 199.5L474.4 204.6L478.7 209.4L482.6 214.1L486.9 218.4L492 222.3L498.5 225.7L510.4 229.7L521.9 231.6L533.2 232.1L544.5 232L556.2 231.9L568.5 232.5L575 233.1L580.4 233.6L585.2 234.1L589.7 234.5L594.6 235L600.3 235.6"/><path class="pk" d="M739 316.1L744.6 322.8L750.4 328.9L756 334.5L760.9 340.3L764.6 346.5L766.7 353.5L767.7 363.4L767.1 372.3L764.5 380.2L759.9 387.6L752.7 394.6L742.8 401.6L733.5 406.1L723.7 408.7L713.4 410.1L702.5 411L691 412L678.8 413.8"/></g><g class="ac l0"><path stroke="#ffbe4d" stroke-width="31.3" opacity=".34" d="M357.5 198h0M356.1 149.6h0"/><path stroke="#ffbe4d" stroke-width="11.5" d="M357.5 198h0M356.1 149.6h0"/><path stroke="#7cc0ff" stroke-width="31.3" opacity=".34" d="M371.7 204.7h0"/><path stroke="#7cc0ff" stroke-width="11.5" d="M371.7 204.7h0"/></g><g class="sp l0"><path stroke="#120c14" stroke-width="12" d="M357.5 198h0M356.1 149.6h0"/><path stroke="#120c14" stroke-width="12" d="M371.7 204.7h0"/></g><g class="ac l1"><path stroke="#4dff97" stroke-width="26.9" opacity=".34" d="M760.6 188.9h0"/><path stroke="#4dff97" stroke-width="9.9" d="M760.6 188.9h0"/></g><g class="sp l1"><path stroke="#120c14" stroke-width="10.3" d="M760.6 188.9h0"/></g><g class="ac l2"><path stroke="#4dff97" stroke-width="26.9" opacity=".34" d="M756.4 268.8h0"/><path stroke="#4dff97" stroke-width="9.9" d="M756.4 268.8h0"/><path stroke="#7cc0ff" stroke-width="31.3" opacity=".34" d="M370.4 156.3h0"/><path stroke="#7cc0ff" stroke-width="11.5" d="M370.4 156.3h0"/></g><g class="sp l2"><path stroke="#120c14" stroke-width="10.3" d="M756.4 268.8h0"/><path stroke="#120c14" stroke-width="12" d="M370.4 156.3h0"/></g><g class="ac l3"><path stroke="#4dff97" stroke-width="31.3" opacity=".34" d="M347.4 189.4h0"/><path stroke="#4dff97" stroke-width="11.5" d="M347.4 189.4h0"/></g><g class="sp l3"><path stroke="#120c14" stroke-width="12" d="M347.4 189.4h0"/></g><g class="ac l4"><path stroke="#4dff97" stroke-width="31.3" opacity=".34" d="M345.9 141.1h0"/><path stroke="#4dff97" stroke-width="11.5" d="M345.9 141.1h0"/></g><g class="sp l4"><path stroke="#120c14" stroke-width="12" d="M345.9 141.1h0"/></g></svg></div></div>
+      <a class="apri" href="https://busitinera.it" rel="noopener"><img src="assets/busitinera-veicoli.jpg" width="1252" height="715" alt="L&#39;elenco dei veicoli in BusItinera, con dati dimostrativi" loading="lazy"><span>Visita busitinera.it →</span></a>
       <div style="padding:clamp(32px,3.6vw,60px) clamp(20px,4vw,56px) clamp(40px,4vw,68px)">
         <p style="margin:0 0 12px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#0b5cad">Codice</p>
         <h2 style="margin:0 0 26px;max-width:900px;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance;color:inherit">Sviluppo software</h2>
@@ -346,7 +339,7 @@ a:hover{color:#7cc4ff}
 
   <section id="progetti" style="padding:clamp(48px,6vw,96px) clamp(20px,4vw,56px);border-bottom:1px solid #2c3747">
     <p style="margin:0 0 12px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#3fa9ff">Progetti</p><h2 style="margin:0 0 18px;max-width:900px;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance;color:inherit">Progetti realizzati</h2><p style="margin:0 0 44px;max-width:62ch;color:#a9b8c9">Un gestionale in produzione e l&#39;infrastruttura personale su cui sperimento e metto alla prova le soluzioni.</p><article class="lift" style="border:1px solid #2c3747;border-radius:10px;background:#1b141c;overflow:hidden;display:flex;flex-wrap:wrap;margin-bottom:20px">
-      <div class="mini" data-m="progetto" style="flex:1.5 1 420px;min-width:0;width:100%;min-height:280px;order:0;aspect-ratio:1216/838"><div class="in" style="position:absolute;inset:0"><img src="assets/progetto.jpg" width="1216" height="838" alt="Il calendario di BusItinera su un monitor e i viaggi del giorno sul telefono" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><svg class="fx" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div></div>
+      <div class="mini" style="flex:1.5 1 420px;min-width:0;width:100%;min-height:280px;order:0;aspect-ratio:1216/838"><div class="in" style="position:absolute;inset:0"><img src="assets/busitinera-autisti.jpg" width="1216" height="838" alt="Tre schermate vere del portale autisti di BusItinera sul telefono, con dati dimostrativi" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
       <div style="flex:1 1 340px;min-width:0;box-sizing:border-box;padding:clamp(26px,3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:14px">
         <p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#3fa9ff">01 · IN PRODUZIONE</p>
         <h3 style="margin:0;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(24px,2.3vw,32px);line-height:1.2;letter-spacing:-.02em">BusItinera</h3>
@@ -368,11 +361,6 @@ a:hover{color:#7cc4ff}
 
   <section id="monitor" class="mon">
     <p style="margin:0 0 12px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#3fa9ff">Monitoraggio</p><h2 style="margin:0 0 18px;max-width:900px;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance;color:inherit">Provate il monitor del mio server</h2><p style="margin:0 0 44px;max-width:62ch;color:#a9b8c9">Ho sviluppato un&#39;applicazione che tiene sotto controllo il mio HomeLab: corrente, dischi, temperature e ventole in un&#39;unica pagina. Qui potete provarne una copia con dati inventati.</p>
-    <div class="mon-g">
-      <a class="lift" href="/monitor/?blackout"><img src="assets/monitor-blackout.jpg" width="1280" height="800" alt="La panoramica del monitor durante un blackout: la rete segna 0 volt e l&#39;UPS alimenta il server a batteria" loading="lazy"><span><b>Blackout.</b> La corrente manca e l&#39;UPS tiene acceso il server. Aprite la demo e guardate cosa succede.</span></a>
-      <a class="lift" href="/monitor/#hardware"><img src="assets/monitor-case.jpg" width="1280" height="800" alt="La mappa interna del server con dischi, processore, memoria, ventole e pool ZFS" loading="lazy"><span><b>Case.</b> Ogni componente al suo posto, con i dati del momento.</span></a>
-      <a class="lift" href="/monitor/#ups"><img src="assets/monitor-ups.jpg" width="1280" height="800" alt="La pagina dell&#39;UPS con carico, tensioni e carica della batteria" loading="lazy"><span><b>UPS.</b> Carico, tensioni, carica e storico dei cambi di stato.</span></a>
-    </div>
     <div class="mon-t">
       <div><h3>Il problema</h3><p>Se la corrente manca a lungo, un server che si spegne di colpo può perdere dati. E un disco che si rovina spesso non dà segnali evidenti.</p></div>
       <div><h3>La soluzione</h3><p>L&#39;UPS dialoga con il server, che è configurato per spegnersi in ordine prima che la batteria finisca. Il monitor mostra ogni passaggio e segnala i dischi da controllare.</p></div>
@@ -391,14 +379,14 @@ a:hover{color:#7cc4ff}
         </div>
       </li>
       <li class="lift" style="border:1px solid #b7c3d0;border-radius:10px;overflow:hidden;background:#f6eff3">
-        <div class="mini" data-m="percorso" style="width:100%;aspect-ratio:760/475"><div class="in" style="position:absolute;inset:0"><img src="assets/percorso.jpg" width="760" height="475" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><svg class="fx" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="pkg" stroke-width="5"><path class="pk" d="M257.8 285.5L253.5 291.4L248.8 296.7L244.3 301.7L240.5 306.8L238.1 312.2L237.6 318.4L239.3 326.8L242.6 334.3L247.6 340.9L254.5 347L263.4 352.6L274.3 357.9L288.3 363.5L302.1 367.6L316.3 370.2L331 371.4L346.7 371.1L363.8 369.3L374.4 367.1L383.5 363.8L391.7 359.8L399.6 355.3L408.1 350.5L417.8 345.9"/><path class="pk" d="M535.6 377.3L538.3 385.4L540.1 392.9L541.7 400.1L544 407L547.5 413.8L553.2 420.6L563.9 430L574.8 437.6L586.4 443.6L599.2 448.3L613.8 452L630.7 454.8L645.6 456.4L659.4 456.8L672.5 456L685 453.8L697.3 450.3L709.6 445.3L717.4 440.8L722.7 435.8L726.4 430.5L729.5 424.8L732.9 418.9L737.4 412.7"/></g></svg></div></div>
+        <div class="mini" style="width:100%;aspect-ratio:760/475"><div class="in" style="position:absolute;inset:0"><img src="assets/busitinera-preventivi.jpg" width="896" height="560" alt="L&#39;elenco dei preventivi in BusItinera, con dati dimostrativi" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
         <div style="padding:22px 24px 26px"><p style="margin:0 0 8px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#0b5cad">2 · SOLUZIONE</p>
           <h3 style="margin:0 0 8px;font-family:Sora,sans-serif;font-weight:600;font-size:19px;line-height:1.35">Un solo percorso, dal preventivo alla fattura</h3>
           <p style="margin:0;font-size:16px;color:#425062">Un&#39;applicazione web con un&#39;agenda condivisa. Il preventivo accettato diventa un viaggio già compilato, e dal viaggio si prepara la fattura elettronica. Il sistema controlla la disponibilità di mezzi e autisti prima di salvare.</p>
         </div>
       </li>
       <li class="lift" style="border:1px solid #b7c3d0;border-radius:10px;overflow:hidden;background:#f6eff3">
-        <div class="mini" data-m="risultato" style="width:100%;aspect-ratio:760/475"><div class="in" style="position:absolute;inset:0"><img src="assets/risultato.jpg" width="760" height="475" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><svg class="fx" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div></div>
+        <div class="mini" style="width:100%;aspect-ratio:760/475"><div class="in" style="position:absolute;inset:0"><img src="assets/busitinera-calendario.jpg" width="896" height="560" alt="Il calendario mensile di BusItinera, con dati dimostrativi" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
         <div style="padding:22px 24px 26px"><p style="margin:0 0 8px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#0b5cad">3 · RISULTATO</p>
           <h3 style="margin:0 0 8px;font-family:Sora,sans-serif;font-weight:600;font-size:19px;line-height:1.35">Tutta la flotta in un&#39;unica agenda</h3>
           <p style="margin:0;font-size:16px;color:#425062">I dati si inseriscono una volta sola e le sovrapposizioni vengono segnalate in anticipo. Ogni autista trova i propri viaggi sul telefono. Bollo, revisioni, patenti e pagamenti in scadenza hanno un promemoria automatico.</p>
