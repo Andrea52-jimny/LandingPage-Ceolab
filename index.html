@@ -219,12 +219,11 @@ a:hover{color:#7cc4ff}
 .mon-t{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px clamp(24px,3vw,48px);margin-bottom:36px}
 .mon-t h3{margin:0 0 8px;font-family:Sora,sans-serif;font-weight:600;font-size:19px;line-height:1.35}
 .mon-t p{margin:0;font-size:16px;color:#a9b8c9}
-.apri{display:block;position:relative;overflow:hidden;aspect-ratio:1026/586;background:#111315}
-.apri img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .4s cubic-bezier(.22,1,.36,1)}
-.apri:hover img{transform:scale(1.03)}
-.apri:focus-visible{outline-offset:-4px}
-.apri span{position:absolute;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);background:#3fa9ff;color:#04162b;font-weight:600;padding:12px 20px;border-radius:7px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
-@media (prefers-reduced-motion: reduce){.apri img{transition:none}.apri:hover img{transform:none}}
+.apri{display:block;margin:clamp(20px,4vw,56px) clamp(20px,4vw,56px) 0;text-decoration:none}
+.apri img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px rgba(128,145,165,.35)}
+.apri span{display:inline-block;margin-top:18px;background:#3fa9ff;color:#04162b;font-weight:600;padding:12px 20px;border-radius:7px}
+.apri:hover span{background:#6bbdff}
+.apri:focus-visible{outline-offset:6px}
 </style>
 </head>
 <body>
@@ -312,7 +311,7 @@ a:hover{color:#7cc4ff}
 
   <section id="due-lati" style="display:flex;flex-wrap:wrap;border-bottom:1px solid #2c3747">
     <article style="flex:1 1 440px;min-width:0">
-      <a class="apri" href="/monitor/"><img src="assets/monitor-panoramica.jpg" width="1240" height="708" alt="Demo del monitor HomeLab: la corrente passa dall&#39;UPS al server e tutto è regolare" loading="lazy"><span>Apri la demo →</span></a>
+      <a class="apri" href="/monitor/"><img src="assets/monitor-regolare.jpg" width="1224" height="558" alt="Demo del monitor HomeLab: la corrente passa dall&#39;UPS al server e tutto è regolare" loading="lazy"><span>Apri la demo →</span></a>
       <div style="padding:clamp(32px,3.6vw,60px) clamp(20px,4vw,56px) clamp(40px,4vw,68px)">
         <p style="margin:0 0 12px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#3fa9ff">Sistemi</p>
         <h2 style="margin:0 0 26px;max-width:900px;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance;color:inherit">Infrastruttura e reti</h2>
@@ -324,7 +323,7 @@ a:hover{color:#7cc4ff}
       </div>
     </article>
     <article style="flex:1 1 440px;min-width:0;background:#eadfe4;color:#15202d">
-      <a class="apri" href="https://busitinera.it" rel="noopener"><img src="assets/busitinera-veicoli.jpg" width="1252" height="715" alt="L&#39;elenco dei veicoli in BusItinera, con dati dimostrativi" loading="lazy"><span>Visita busitinera.it →</span></a>
+      <a class="apri" href="https://busitinera.it" rel="noopener"><img src="assets/busitinera-veicoli-intera.jpg" width="1568" height="715" alt="L&#39;elenco dei veicoli in BusItinera, con dati dimostrativi" loading="lazy"><span>Visita busitinera.it →</span></a>
       <div style="padding:clamp(32px,3.6vw,60px) clamp(20px,4vw,56px) clamp(40px,4vw,68px)">
         <p style="margin:0 0 12px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#0b5cad">Codice</p>
         <h2 style="margin:0 0 26px;max-width:900px;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance;color:inherit">Sviluppo software</h2>
