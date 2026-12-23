@@ -1,0 +1,42 @@
+<!-- ================================================ UPS -->
+<div class="page-toolbar">
+  <div>
+    <h2>UPS</h2>
+    <div class="sub" id="ups-sub">Lettura in corso…</div>
+  </div>
+  <div id="ups-chips" class="hw-summary"></div>
+</div>
+
+<div id="ups-error"></div>
+<section class="panel ups-stage" id="ups-stage"></section>
+<section class="ups-reads" id="ups-reads"></section>
+
+<div class="section-header sh-row">
+  <span>Storico</span>
+  <div class="range-tabs" id="ups-range">
+    <button type="button" data-h="6"   onclick="setUpsRange(6)">6 ore</button>
+    <button type="button" data-h="24"  onclick="setUpsRange(24)">24 ore</button>
+    <button type="button" data-h="168" onclick="setUpsRange(168)">7 giorni</button>
+  </div>
+</div>
+<div class="ups-hist">
+  <div class="chart-card">
+    <div class="cc-head"><span class="cc-title">Tensione di rete</span><span class="p-note">minimo per intervallo</span></div>
+    <div class="chart-box"><canvas id="ups-chart-v"></canvas><div class="chart-empty" id="ups-empty-v" hidden></div></div>
+  </div>
+  <div class="chart-card">
+    <div class="cc-head"><span class="cc-title">Carico</span></div>
+    <div class="chart-box"><canvas id="ups-chart-l"></canvas><div class="chart-empty" id="ups-empty-l" hidden></div></div>
+  </div>
+  <div class="chart-card">
+    <div class="cc-head"><span class="cc-title">Tensione batteria</span></div>
+    <div class="chart-box"><canvas id="ups-chart-b"></canvas><div class="chart-empty" id="ups-empty-b" hidden></div></div>
+  </div>
+  <div class="chart-card">
+    <div class="cc-head"><span class="cc-title">Cambi di stato</span></div>
+    <div id="ups-events"></div>
+  </div>
+</div>
+
+<div class="section-header">Tutti i dati</div>
+<div id="ups-vars" class="ups-vars"></div>

@@ -1,0 +1,34 @@
+<!-- ================================================ VENTOLE -->
+<div class="page-toolbar">
+  <div>
+    <h2>Ventole</h2>
+    <div class="sub">Le prime tre si possono regolare a mano. Quella dell'HBA resta automatica.</div>
+  </div>
+</div>
+
+<div id="fans-warn"></div>
+<div class="charts-kpis" id="fans-kpis"></div>
+
+<div id="fans-detail" class="grid-4"></div>
+
+<div class="section-header">Curva termica HBA</div>
+<div class="fan-curve-editor panel">
+  <p class="p-note">
+    Come sale la PWM4 al crescere della temperatura del controller. Nella demo i valori non escono dal browser. <b id="hba-live-temp"></b>
+  </p>
+  <div class="curve-canvas-wrap"><canvas id="fan-curve-canvas" width="720" height="260"></canvas></div>
+  <div class="form-row">
+    <div class="form-group"><label class="form-label" for="curve-temp-min">Temp. minima (°C)</label>
+      <input type="number" class="form-input" id="curve-temp-min" value="55" min="30" max="70"></div>
+    <div class="form-group"><label class="form-label" for="curve-temp-max">Temp. massima (°C)</label>
+      <input type="number" class="form-input" id="curve-temp-max" value="75" min="60" max="90"></div>
+    <div class="form-group"><label class="form-label" for="curve-pwm-min">PWM minimo (0-255)</label>
+      <input type="number" class="form-input" id="curve-pwm-min" value="100" min="0" max="255"></div>
+    <div class="form-group"><label class="form-label" for="curve-pwm-max">PWM massimo (0-255)</label>
+      <input type="number" class="form-input" id="curve-pwm-max" value="255" min="100" max="255"></div>
+    <button id="btn-save-curve" class="btn btn-primary">Salva curva</button>
+  </div>
+</div>
+
+<div class="section-header">Velocità, ultimi 60 minuti</div>
+<div class="chart-card"><div class="chart-box"><canvas id="fan-history-chart"></canvas></div></div>

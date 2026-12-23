@@ -1,0 +1,74 @@
+<!-- ================================================ CHARTS -->
+<div class="page-toolbar">
+  <div>
+    <h2>Grafici</h2>
+    <div class="sub">Storico risorse, macchine virtuali e log del server</div>
+  </div>
+  <div class="range-tabs" id="range-tabs">
+    <button data-h="1"  onclick="setChartRange(1,this)">1h</button>
+    <button data-h="6"  class="active" onclick="setChartRange(6,this)">6h</button>
+    <button data-h="24" onclick="setChartRange(24,this)">24h</button>
+    <button data-h="48" onclick="setChartRange(48,this)">48h</button>
+  </div>
+</div>
+
+<div class="charts-kpis" id="chart-kpis"></div>
+
+<div class="charts-grid">
+  <div class="chart-card">
+    <div class="cc-head">
+      <span class="cc-title"><span class="cc-dot" style="background:var(--cyan)"></span>Utilizzo CPU</span>
+      <span class="cc-cur" id="cur-cpu">–</span>
+    </div>
+    <div class="chart-box"><canvas id="chart-cpu"></canvas><div class="chart-empty" id="empty-cpu" hidden></div></div>
+  </div>
+  <div class="chart-card">
+    <div class="cc-head">
+      <span class="cc-title"><span class="cc-dot" style="background:var(--amber)"></span>Temperatura CPU</span>
+      <span class="cc-cur" id="cur-cputemp">–</span>
+    </div>
+    <div class="chart-box"><canvas id="chart-cputemp"></canvas><div class="chart-empty" id="empty-cputemp" hidden></div></div>
+  </div>
+  <div class="chart-card">
+    <div class="cc-head">
+      <span class="cc-title"><span class="cc-dot" style="background:var(--purple)"></span>Memoria RAM</span>
+      <span class="cc-cur" id="cur-ram">–</span>
+    </div>
+    <div class="chart-box"><canvas id="chart-ram"></canvas><div class="chart-empty" id="empty-ram" hidden></div></div>
+  </div>
+  <div class="chart-card">
+    <div class="cc-head">
+      <span class="cc-title"><span class="cc-dot" style="background:var(--amber)"></span>Temperatura HBA</span>
+      <span class="cc-cur" id="cur-hba">–</span>
+    </div>
+    <div class="chart-box"><canvas id="chart-hba"></canvas><div class="chart-empty" id="empty-hba" hidden></div></div>
+  </div>
+  <div class="chart-card">
+    <div class="cc-head">
+      <span class="cc-title">
+        <span class="cc-dot" style="background:var(--cyan)"></span><span class="cc-dot" style="background:var(--purple)"></span>
+        Traffico di rete
+      </span>
+      <span class="cc-cur" id="cur-net">–</span>
+    </div>
+    <div class="chart-box"><canvas id="chart-net"></canvas><div class="chart-empty" id="empty-net" hidden></div></div>
+  </div>
+</div>
+
+<div class="section-header">VM &amp; Container</div>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">Macchine Virtuali <span id="vm-count" class="cc-count"></span></div>
+    <div class="vm-list" id="vm-list"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Container LXC <span id="lxc-count" class="cc-count"></span></div>
+    <div class="vm-list" id="lxc-list"></div>
+  </div>
+</div>
+
+<div class="section-header">Operazioni in corso</div>
+<div class="card" id="tasks-list"></div>
+
+<div class="section-header">Log Server (ultimi 50)</div>
+<div class="card" id="charts-log"></div>
