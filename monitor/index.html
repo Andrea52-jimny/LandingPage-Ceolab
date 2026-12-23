@@ -12,10 +12,12 @@
       var t = null;
       try { t = localStorage.getItem('hl-theme'); } catch (e) {}
       if (!t) t = 'dark';
+      // anteprima dentro la home: sempre scura e senza barra della demo
+      if (/[?&]anteprima/.test(location.search)) { t = 'dark'; document.documentElement.classList.add('anteprima'); }
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="stylesheet" href="css/app.css?v=1">
+  <link rel="stylesheet" href="css/app.css?v=2">
 </head>
 <body data-power="unknown">
 <div id="app">
@@ -60,7 +62,7 @@
 
 </div>
 
-<script src="js/demo.js?v=1"></script>
+<script src="js/demo.js?v=2"></script>
 <script src="js/chart-mini.js?v=1"></script>
 <script src="js/ui.js?v=1"></script>
 <script src="js/app.js?v=1"></script>

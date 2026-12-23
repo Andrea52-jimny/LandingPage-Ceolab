@@ -200,6 +200,9 @@
     disk_reorder: (q, b) => { b.order.forEach((s, i) => { const d = DISKS.find(x => x.serial === s); if (d) { d.sort_order = i + 1; d.label = d.label.replace(/\d+$/, i + 1); } }); DISKS.sort((a, c) => a.tipo === c.tipo ? a.sort_order - c.sort_order : 0); return { ok: true }; },
   };
 
+  // nell'anteprima della home il disco da controllare risulta già noto
+  if (new URLSearchParams(location.search).has('anteprima')) DISKS.filter(d => d.reallocated).forEach(d => known.add(`disk:${d.serial}:warn:${d.reallocated} settori riallocati`));
+
   const realFetch = window.fetch.bind(window);
   window.fetch = async (input, opt = {}) => {
     const url = new URL(typeof input === 'string' ? input : input.url, location.href);

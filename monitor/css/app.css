@@ -539,3 +539,7 @@ i.rx { border-top: 7px solid var(--cyan) !important; border-bottom: 0 !important
 @media (max-width: 860px) { .demo-bar { padding: 10px 12px; } .demo-bar p { flex-basis: 100%; font-size: 13.5px; } .demo-bar a { margin-left: auto; } }
 .net-rates { margin-top: 3px; line-height: 1.2; }
 .hw-block .hw-s { font-size: 11.5px; white-space: nowrap; }
+
+/* anteprima viva nella home di ceolab.it */
+.anteprima, .anteprima body { overflow: hidden; }
+.anteprima .demo-bar { display: none; }
