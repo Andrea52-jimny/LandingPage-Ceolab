@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anteprima di BusItinera | ceolab</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<style>
+html,body{margin:0;overflow:hidden;background:#f0eeea}
+#s{position:relative;width:1568px;height:715px}
+#s img{position:absolute;inset:0;width:1568px;height:715px;opacity:0;transition:opacity .22s}
+#s img.on{opacity:1}
+</style>
+</head>
+<body>
+<!-- Schermate vere di BusItinera, con dati inventati -->
+<div id="s">
+<img class="on" data-n="calendario" src="calendario.webp?v=1" alt="Calendario di BusItinera">
+<img data-n="viaggio" src="viaggio.webp?v=1" alt="">
+<img data-n="settimana" src="settimana.webp?v=1" alt="">
+<img data-n="preventivi" src="preventivi.webp?v=1" alt="">
+<img data-n="fatture" src="fatture.webp?v=1" alt="">
+<img data-n="veicoli" src="veicoli.webp?v=1" alt="">
+</div>
+<script src="/anteprime/giro.js?v=1"></script>
+<script>
+(async function(){
+var G=Giro([1000,610]),imgs=[].slice.call(document.querySelectorAll('#s img')),z=1;
+// la schermata nuova sfuma sopra la vecchia, che resta sotto fino alla fine
+function mostra(n){imgs.forEach(function(i){if(i.dataset.n!==n)return;i.style.transition='none';i.classList.remove('on');i.style.zIndex=++z;void i.offsetWidth;i.style.transition='';i.classList.add('on')})}
+async function clic(x,y,n,pausa){await G.move(x,y);await G.press();mostra(n);await G.wait(pausa)}
+await Promise.all(imgs.map(function(i){return i.decode().catch(function(){})}));
+document.body.dataset.pronta='1';
+await G.visible();
+for(;;){
+await G.wait(2200);
+await clic(880,466,'viaggio',1000);
+await G.move(700,250);await G.wait(1500);
+await clic(1074,72,'calendario',700);
+await clic(1424,173,'settimana',800);
+await G.move(1010,330);await G.wait(1600);
+await clic(87,222,'preventivi',700);
+await G.move(860,470);await G.wait(1500);
+await clic(87,261,'fatture',700);
+await G.move(900,520);await G.wait(1500);
+await clic(87,340,'veicoli',700);
+await G.move(900,430);await G.wait(1500);
+await clic(87,144,'calendario',200);
+await G.move(1000,610);
+}
+})();
+</script>
+</body>
+</html>
