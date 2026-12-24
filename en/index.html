@@ -184,6 +184,13 @@ a:hover{color:#7cc4ff}
 .mini{position:relative;overflow:hidden;background:#1b141c;perspective:900px}
 .mini .in{position:relative;width:100%;height:100%;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--z,1));transition:transform .4s cubic-bezier(.22,1,.36,1)}
 .mini:hover .in{--z:1.07}
+#autista image{opacity:0;transition:opacity .22s}
+#autista .pt{opacity:0;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .35s}
+#autista .di{fill:rgba(255,255,255,.42);stroke:rgba(255,255,255,.9);stroke-width:2;transition:transform .14s}
+#autista .on{fill:none;stroke:#fff;stroke-width:3;opacity:0}
+#autista .tocco .di{transform:scale(.7)}
+#autista .tocco .on{animation:onda .6s ease-out}
+@keyframes onda{from{opacity:.9;transform:scale(.7)}to{opacity:0;transform:scale(2.1)}}
 @media (prefers-reduced-motion: reduce){.pk,.ac,.sp{animation:none}.sp{opacity:0}.mini .in{transform:none!important;transition:none}}
 .mira{position:absolute;width:calc(var(--lr,10cqw)*2.1);aspect-ratio:1;transform:translate(-50%,-50%) scale(1.25);opacity:0;transition:opacity .3s,transform .5s cubic-bezier(.22,1,.36,1)}
 .mira[data-v="1"]{opacity:1;transform:translate(-50%,-50%)}
@@ -353,7 +360,7 @@ a:hover{color:#7cc4ff}
 
   <section id="progetti" style="padding:clamp(48px,6vw,96px) clamp(20px,4vw,56px);border-bottom:1px solid #2c3747">
     <p style="margin:0 0 12px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#3fa9ff">Projects</p><h2 style="margin:0 0 18px;max-width:900px;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance;color:inherit">Completed projects</h2><p style="margin:0 0 44px;max-width:62ch;color:#a9b8c9">Management software running in production, the personal infrastructure where I put solutions to the test, and an open source application.</p><article class="lift" style="border:1px solid #2c3747;border-radius:10px;background:#1b141c;overflow:hidden;display:flex;flex-wrap:wrap;margin-bottom:20px">
-      <div class="mini" style="flex:1.5 1 420px;min-width:0;width:100%;min-height:280px;order:0;aspect-ratio:1216/838"><div class="in" style="position:absolute;inset:0"><img src="/assets/busitinera-autisti.jpg" width="1216" height="838" alt="Three real screens of the BusItinera drivers&#39; portal on a phone, with demo data" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
+      <div class="mini" style="flex:1.5 1 420px;min-width:0;width:100%;min-height:280px;order:0;aspect-ratio:1216/838"><div class="in" style="position:absolute;inset:0"><img src="/assets/busitinera-autisti.jpg" width="1216" height="838" alt="Three real screens of the BusItinera drivers&#39; portal on a phone, with demo data" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><svg id="autista" viewBox="0 0 1216 838" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><clipPath id="tel"><rect x="432" y="38" width="352" height="762" rx="28"/></clipPath><g clip-path="url(#tel)"><image data-src="/assets/autista-settimana.webp" x="432" y="141" width="352" height="659"/><image data-src="/assets/autista-mese.webp" x="432" y="141" width="352" height="659"/></g><g class="pt"><circle class="on" r="22"/><circle class="di" r="22"/></g></svg></div></div>
       <div style="flex:1 1 340px;min-width:0;box-sizing:border-box;padding:clamp(26px,3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:14px">
         <p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#3fa9ff">01 · IN PRODUCTION</p>
         <h3 style="margin:0;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(24px,2.3vw,32px);line-height:1.2;letter-spacing:-.02em">BusItinera</h3>
@@ -583,6 +590,26 @@ f.style.width=k.w+'px';f.style.height=k.h+'px';
 f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.setAttribute('scrolling','no');f.src=k.src;
 f.addEventListener('load',function(){(function pronta(){var d=f.contentDocument;if(d&&d.querySelector(k.pronta)&&!(k.attesa&&d.querySelector(k.attesa)))f.style.opacity=1;else if(n++<40)setTimeout(pronta,250)})()});
 misura();addEventListener('resize',misura);b.appendChild(f)},{rootMargin:'200px'}).observe(b)});
+})();
+</script>
+<script>
+// portale autisti: solo il telefono al centro si anima, un dito finto tocca Giorno, Settimana e Mese
+(function(){
+var c=navigator.connection,s=document.getElementById('autista');
+if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData))return;
+var im=s.querySelectorAll('image'),p=s.querySelector('.pt'),t=[[608,0],[725,1],[490,-1]],i=0,vede=false,gira=false;
+function pausa(ms){return new Promise(function(r){setTimeout(function via(){if(vede&&!document.hidden)r();else setTimeout(via,300)},ms)})}
+function muovi(x){p.style.transform='translate('+x+'px,757px)'}
+async function giro(){
+await Promise.all([].map.call(im,function(e){var g=new Image();g.src=e.dataset.src;return g.decode().then(function(){e.setAttribute('href',e.dataset.src)})}));
+muovi(490);await pausa(1200);
+for(;;){var q=t[i];i=(i+1)%3;
+p.style.opacity=1;await pausa(350);
+muovi(q[0]);await pausa(850);
+p.classList.add('tocco');await pausa(160);
+im.forEach(function(e,n){e.style.opacity=n===q[1]?1:0});await pausa(450);
+p.classList.remove('tocco');p.style.opacity=0;await pausa(2100)}}
+new IntersectionObserver(function(v){vede=v[v.length-1].isIntersecting;if(vede&&!gira){gira=true;giro().catch(function(){s.style.display='none'})}}).observe(s);
 })();
 </script>
 </body>
