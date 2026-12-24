@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Utenti · Samba User Manager, demo | ceolab</title>
+  <meta name="description" content="Demo di Samba User Manager, l'app di Andrea Ceol per gestire utenti e permessi di un file server Samba. Dati inventati.">
+  <meta name="robots" content="noindex">
+  <script>
+    // Prima del CSS, altrimenti la pagina lampeggia nel tema sbagliato.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('hl-theme'); } catch (e) {}
+      if (!t) t = 'dark';
+      // anteprima dentro la home: sempre scura e senza barra della demo
+      if (/[?&]anteprima/.test(location.search)) { t = 'dark'; document.documentElement.classList.add('anteprima'); }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="/samba/css/app.css?v=1">
+</head>
+<body data-page="users">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.6-6 6-6s6 2.5 6 6M16 5a3.2 3.2 0 0 1 0 6M17.5 14.3c2.1.7 3.5 2.8 3.5 5.7"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h6.5l2 2.5H21v10H3z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M4 5h16v10H4zM12 15v4M7 19h10"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-system" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4H5v16h9M10 12h10M16.5 8.5 20 12l-3.5 3.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></symbol>
+  <symbol id="i-caret" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<div id="app">
+  <aside class="side">
+    <a class="brand" href="/samba/">
+      <span class="brand-name">Samba</span>
+      <span class="brand-sub">Utenti e permessi<br>condivisione Dati</span>
+    </a>
+    <nav class="nav" aria-label="Sezioni">
+      
+      <a class="nav-btn active" href="/samba/" aria-current="page"><svg class="i"><use href="#i-users"/></svg><span>Utenti</span></a>
+      
+      <a class="nav-btn" href="/samba/folders/"><svg class="i"><use href="#i-folder"/></svg><span>Cartelle</span></a>
+      
+      <a class="nav-btn" href="/samba/sessions/"><svg class="i"><use href="#i-link"/></svg><span>Collegati</span></a>
+      
+      <a class="nav-btn" href="/samba/activity/"><svg class="i"><use href="#i-log"/></svg><span>Registro</span></a>
+      
+      <a class="nav-btn" href="/samba/system/"><svg class="i"><use href="#i-system"/></svg><span>Sistema</span></a>
+      
+    </nav>
+    <div class="side-foot">
+      <span class="who">admin</span>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Cambia tema chiaro o scuro" title="Tema chiaro / scuro"><svg class="i"><use href="#i-theme"/></svg></button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="demo-bar">
+      <p><b>Demo con dati inventati.</b> Provate pure a cambiare tutto: le modifiche restano in questa scheda del browser.</p>
+      <button type="button" class="btn btn-sm" id="demo-reset">Ricomincia</button>
+      <a href="/#progetti">Torna a ceolab.it</a>
+    </div>
+<header class="verdict">
+  <h1 id="verdict">Utenti</h1>
+  <ul class="issues" id="issues"></ul>
+</header>
+
+<div class="toolbar">
+  <input type="search" id="search" placeholder="Cerca per nome o nota" aria-label="Cerca utenti">
+  <div class="filters" id="filters" role="group" aria-label="Filtra per stato"></div>
+  <button type="button" class="btn btn-primary push" id="new-btn">Nuovo utente</button>
+</div>
+
+<section class="panel flush" aria-label="Elenco utenti">
+  <div class="u-row u-head" aria-hidden="true"><span>Utente</span><span>Stato</span><span>Scadenza</span><span>Cartelle</span><span>UID</span><span></span></div>
+  <div id="users"><p class="empty">Caricamento…</p></div>
+</section>
+
+<dialog id="create-dialog"><form method="dialog">
+  <h2 id="create-title">Nuovo utente</h2>
+  <p class="muted" id="create-sub"></p>
+  <label class="field"><span>Nome utente</span>
+    <input id="create-name" required pattern="[a-z][a-z0-9_\-]{1,31}" autocapitalize="none" autocomplete="off" spellcheck="false">
+    <small>Minuscole, numeri, trattini. Da 2 a 32 caratteri.</small></label>
+  
+<div class="field"><label for="create-password">Password</label>
+  <div class="with-btn"><input id="create-password" type="text" minlength="8" required autocomplete="off" spellcheck="false">
+    <button type="button" class="btn" data-generate="create-password">Genera</button></div>
+  <small>Almeno 8 caratteri.</small></div>
+
+  
+<label class="check"><input type="checkbox" id="create-infinite" checked> Nessuna scadenza</label>
+<div id="create-when" hidden>
+  <label class="field"><span>Scade il</span><input type="datetime-local" id="create-date"></label>
+  <div class="quick" data-for="create-date">
+    <button type="button" data-days="7">+7 giorni</button>
+    <button type="button" data-days="30">+30 giorni</button>
+    <button type="button" data-days="90">+90 giorni</button>
+  </div>
+</div>
+
+  <p class="form-error" role="alert" hidden></p>
+  <div class="actions"><button type="button" class="btn" data-close>Annulla</button><button class="btn btn-primary">Crea utente</button></div>
+</form></dialog>
+
+<dialog id="reset-dialog"><form method="dialog">
+  <h2>Nuova password per <span data-user></span></h2>
+  
+<div class="field"><label for="reset-password">Password</label>
+  <div class="with-btn"><input id="reset-password" type="text" minlength="8" required autocomplete="off" spellcheck="false">
+    <button type="button" class="btn" data-generate="reset-password">Genera</button></div>
+  <small>Almeno 8 caratteri.</small></div>
+
+  <p class="form-error" role="alert" hidden></p>
+  <div class="actions"><button type="button" class="btn" data-close>Annulla</button><button class="btn btn-primary">Cambia password</button></div>
+</form></dialog>
+
+<dialog id="expiry-dialog"><form method="dialog">
+  <h2>Scadenza di <span data-user></span></h2>
+  <p class="muted" id="expiry-sub"></p>
+  
+<label class="check"><input type="checkbox" id="expiry-infinite" checked> Nessuna scadenza</label>
+<div id="expiry-when" hidden>
+  <label class="field"><span>Scade il</span><input type="datetime-local" id="expiry-date"></label>
+  <div class="quick" data-for="expiry-date">
+    <button type="button" data-days="7">+7 giorni</button>
+    <button type="button" data-days="30">+30 giorni</button>
+    <button type="button" data-days="90">+90 giorni</button>
+  </div>
+</div>
+
+  <p class="form-error" role="alert" hidden></p>
+  <div class="actions"><button type="button" class="btn" data-close>Annulla</button><button class="btn btn-primary" id="expiry-submit">Salva scadenza</button></div>
+</form></dialog>
+
+<dialog id="notes-dialog"><form method="dialog">
+  <h2>Nota su <span data-user></span></h2>
+  <label class="field"><span>Nota</span><textarea id="notes-text" rows="3" maxlength="200" placeholder="Per esempio: tablet in salotto"></textarea>
+    <small>Compare solo nell'elenco utenti.</small></label>
+  <p class="form-error" role="alert" hidden></p>
+  <div class="actions"><button type="button" class="btn" data-close>Annulla</button><button class="btn btn-primary">Salva nota</button></div>
+</form></dialog>
+
+<dialog id="delete-dialog"><form method="dialog">
+  <h2>Eliminare <span data-user></span>?</h2>
+  <p>Perde l'accesso alla condivisione e tutti i permessi sulle cartelle. I suoi file restano. Non si può annullare: se serve solo una pausa, sospendi l'utente.</p>
+  <p class="form-error" role="alert" hidden></p>
+  <div class="actions"><button type="button" class="btn" data-close>Annulla</button><button class="btn btn-danger">Elimina utente</button></div>
+</form></dialog>
+
+<dialog id="card-dialog"><form method="dialog">
+  <h2 id="card-title"></h2>
+  <p class="muted">Ecco i dati da dare alla persona. La password non sarà più visibile dopo.</p>
+  <pre id="card-text"></pre>
+  <div class="actions"><button type="button" class="btn" id="card-copy">Copia</button><a class="btn" id="card-perms">Imposta i permessi</a><button class="btn btn-primary">Fatto</button></div>
+</form></dialog>
+</main>
+</div>
+
+<script src="/samba/js/demo.js?v=1"></script>
+<script src="/samba/js/common.js?v=1"></script>
+
+<script>const SHARE = "Dati";</script>
+<script src="/samba/js/dashboard.js?v=1"></script>
+
+<script src="/samba/js/tour.js?v=1"></script>
+</body>
+</html>

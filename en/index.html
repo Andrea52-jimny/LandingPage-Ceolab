@@ -225,7 +225,7 @@ a:hover{color:#7cc4ff}
 .apri{display:block;margin:clamp(20px,4vw,56px) clamp(20px,4vw,56px) 0;text-decoration:none}
 .apri img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px rgba(128,145,165,.35)}
 .viva{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:1224/558;background:#111315;box-shadow:0 0 0 1px rgba(128,145,165,.35)}
-.viva iframe{position:absolute;left:0;top:0;width:1240px;height:566px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .5s}
+.viva iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .5s}
 .apri span{display:inline-block;margin-top:18px;background:#3fa9ff;color:#04162b;font-weight:600;padding:12px 20px;border-radius:7px}
 .apri:hover span{background:#6bbdff}
 .apri:focus-visible{outline-offset:6px}
@@ -326,7 +326,7 @@ a:hover{color:#7cc4ff}
 
   <section id="due-lati" style="display:flex;flex-wrap:wrap;border-bottom:1px solid #2c3747">
     <article style="flex:1 1 440px;min-width:0">
-      <a class="apri" href="/monitor/"><div class="viva"><img src="/assets/monitor-regolare.jpg" width="1224" height="558" alt="HomeLab monitor demo, in Italian: power flows through the UPS to the server and everything is normal" loading="lazy"></div><span>Open the demo (in Italian) →</span></a>
+      <a class="apri" href="/monitor/"><div class="viva" data-src="/monitor/?anteprima" data-w="1240" data-h="566" data-pronta="#page-container" data-attesa=".loading"><img src="/assets/monitor-regolare.jpg" width="1224" height="558" alt="HomeLab monitor demo, in Italian: power flows through the UPS to the server and everything is normal" loading="lazy"></div><span>Open the demo (in Italian) →</span></a>
       <div style="padding:clamp(32px,3.6vw,60px) clamp(20px,4vw,56px) clamp(40px,4vw,68px)">
         <p style="margin:0 0 12px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#3fa9ff">Systems</p>
         <h2 style="margin:0 0 26px;max-width:900px;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance;color:inherit">Infrastructure and networks</h2>
@@ -371,13 +371,13 @@ a:hover{color:#7cc4ff}
         <a href="#monitor" style="align-self:flex-start;padding:8px 0;font-weight:600;text-underline-offset:5px">Try the monitor ↓</a>
       </div>
     </article><article class="lift" style="border:1px solid #2c3747;border-radius:10px;background:#1b141c;overflow:hidden;display:flex;flex-wrap:wrap;margin-bottom:20px">
-      <div style="flex:1.5 1 420px;min-width:0;box-sizing:border-box;padding:clamp(18px,2.6vw,36px);display:flex;align-items:center"><img src="/assets/samba-utenti.jpg" width="1280" height="720" alt="The Users page of Samba User Manager, in Italian, with sample users" loading="lazy" style="display:block;width:100%;height:auto;border-radius:10px"></div>
+      <div style="flex:1.5 1 420px;min-width:0;box-sizing:border-box;padding:clamp(18px,2.6vw,36px);display:flex;align-items:center"><a href="/samba/" style="display:block;width:100%;border-radius:10px"><div class="viva" data-src="/samba/?anteprima" data-w="1280" data-h="720" data-pronta=".u-row[data-user]" style="aspect-ratio:16/9"><img src="/assets/samba-utenti-scuro.jpg" width="1280" height="720" alt="Samba User Manager demo in dark theme, in Italian: the list of users, with made-up data" loading="lazy" style="display:block;width:100%;height:auto"></div></a></div>
       <div style="flex:1 1 340px;min-width:0;box-sizing:border-box;padding:clamp(26px,3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:14px">
         <p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#3fa9ff">03 · OPEN SOURCE</p>
         <h3 style="margin:0;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(24px,2.3vw,32px);line-height:1.2;letter-spacing:-.02em">Samba User Manager</h3>
         <p style="margin:0;font-size:16px;color:#a9b8c9;max-width:52ch">A web application for managing the users of a Samba file server and the permissions on every folder. It shows who can get in where by reading the actual permissions from disk, and who is connected right now. The code is public, under the MIT license.</p>
         <p style="display:flex;flex-wrap:wrap;gap:8px;margin:0"><span style="border:1px solid #3a485b;border-radius:100px;padding:6px 14px;font-size:14px;color:#d9cdd4">Python</span><span style="border:1px solid #3a485b;border-radius:100px;padding:6px 14px;font-size:14px;color:#d9cdd4">FastAPI</span><span style="border:1px solid #3a485b;border-radius:100px;padding:6px 14px;font-size:14px;color:#d9cdd4">Samba</span><span style="border:1px solid #3a485b;border-radius:100px;padding:6px 14px;font-size:14px;color:#d9cdd4">Docker</span></p>
-        <a href="https://github.com/Andrea52-jimny/Samba-User-Manager" rel="noopener" style="align-self:flex-start;padding:8px 0;font-weight:600;text-underline-offset:5px">See the code on GitHub →</a>
+        <p style="margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px"><a class="ctaz" href="/samba/" style="display:inline-block;background:#3fa9ff;color:#04162b;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:7px">Open the demo (in Italian) →</a><a href="https://github.com/Andrea52-jimny/Samba-User-Manager" rel="noopener" style="padding:8px 0;font-weight:600;text-underline-offset:5px">See the code on GitHub →</a></p>
       </div>
     </article>
   </section>
@@ -570,16 +570,19 @@ riposa();metti(80);
 })();
 </script>
 <script>
-// anteprima viva del monitor: la demo vera, rimpicciolita e non cliccabile, sopra l'immagine fissa
+// anteprime vive del monitor e di Samba User Manager: le demo vere, rimpicciolite e non cliccabili, sopra l'immagine fissa
 (function(){
-var b=document.querySelector('.viva'),c=navigator.connection;
-if(!b||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData))return;
+var c=navigator.connection;
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData))return;
+document.querySelectorAll('.viva').forEach(function(b){
+var k=b.dataset;
 new IntersectionObserver(function(v,o){if(!v[0].isIntersecting)return;o.disconnect();
 var f=document.createElement('iframe'),n=0;
-function misura(){f.style.transform='scale('+b.clientWidth/1240+')'}
-f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.setAttribute('scrolling','no');f.src='/monitor/?anteprima';
-f.addEventListener('load',function(){(function pronta(){var d=f.contentDocument;if(d&&d.querySelector('#page-container')&&!d.querySelector('.loading'))f.style.opacity=1;else if(n++<40)setTimeout(pronta,250)})()});
-misura();addEventListener('resize',misura);b.appendChild(f)},{rootMargin:'200px'}).observe(b);
+function misura(){f.style.transform='scale('+b.clientWidth/k.w+')'}
+f.style.width=k.w+'px';f.style.height=k.h+'px';
+f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.setAttribute('scrolling','no');f.src=k.src;
+f.addEventListener('load',function(){(function pronta(){var d=f.contentDocument;if(d&&d.querySelector(k.pronta)&&!(k.attesa&&d.querySelector(k.attesa)))f.style.opacity=1;else if(n++<40)setTimeout(pronta,250)})()});
+misura();addEventListener('resize',misura);b.appendChild(f)},{rootMargin:'200px'}).observe(b)});
 })();
 </script>
 </body>
