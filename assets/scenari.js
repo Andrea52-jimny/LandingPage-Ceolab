@@ -23,7 +23,7 @@ var EN={
 'Qui torna dopo 18 secondi: i server non si sono mai fermati.':'Here it returns after 18 seconds: the servers never stopped.',
 'Corrente assente':'No power','UPS a batteria':'UPS on battery','Sempre accesi':'Still running','Corrente tornata':'Power is back',
 'Si crea l’accesso di Giulia e si scelgono le cartelle.':'Giulia’s account is created and her folders are chosen.',
-'Il server riceve utente e permessi, cartella per cartella.':'The server receives the user and the permissions, folder by folder.',
+'Il cluster riceve utente e permessi, cartella per cartella.':'The cluster receives the user and the permissions, folder by folder.',
 'Giulia trova le sue cartelle aperte. La contabilità resta chiusa.':'Giulia finds her folders open. Accounting stays closed.',
 'Postazione di Giulia':'Giulia’s workstation','Permessi applicati':'Permissions applied','Riservata':'Restricted',
 'Un server si guasta e Address Manager lo segnala subito.':'A server fails and Address Manager flags it right away.',
@@ -31,7 +31,7 @@ var EN={
 'Dalla stessa pagina il servizio si riapre con un clic.':'From the same page, the service opens again with a click.',
 'Nodo 2 fermo':'Node 2 down','Servizi ripartiti':'Services restarted','Di nuovo al lavoro':'Back to work',
 'Dalla sede remota si registra un viaggio, attraverso la VPN.':'A trip is entered from the remote site, over the VPN.',
-'Compare nel calendario di BusItinera e il server in ufficio lo salva.':'It appears in the BusItinera calendar and the office server saves it.',
+'Compare nel calendario di BusItinera e il cluster in ufficio lo salva.':'It appears in the BusItinera calendar and the office cluster saves it.',
 'L’autista lo riceve sul telefono e il mezzo parte.':'The driver gets it on their phone and the vehicle sets off.',
 'VPN cifrata':'Encrypted VPN','Viaggio salvato':'Trip saved','Viaggio assegnato':'Trip assigned','Dati al sicuro':'Data is safe',
 'Da Internet arrivano tentativi di accesso, e il registro li annota.':'Access attempts arrive from the Internet, and the log records them.',
@@ -47,7 +47,7 @@ var EN={
 'Poi raggiunge ogni cliente, con i dati sempre separati.':'Then it reaches each client, with data always kept separate.',
 'Versione in uso':'Version in use','Nuova versione':'New version','Un nodo alla volta':'One node at a time','Dati separati':'Separate data',
 'Un errore danneggia i dati del gestionale.':'An error damages the software’s data.',
-'Il server in ufficio conserva la copia della notte.':'The office server keeps last night’s copy.',
+'Il cluster in ufficio conserva la copia della notte.':'The office cluster keeps last night’s copy.',
 'I dati tornano al loro posto, blocco dopo blocco.':'The data goes back in place, block by block.',
 'Dati danneggiati':'Damaged data','Copia trovata':'Copy found','Ripristino in corso':'Restoring',
 // schermate
@@ -138,12 +138,13 @@ function schermata(q,n,a,t,e){if(e<=0)return;var c=q.c,d=Math.min(3,Math.max(1.4
 
 // ---------------------------------------------------------------- pezzi ricorrenti del plastico
 // quello che resta acceso quando manca la corrente in ufficio: cio' che sta sotto l'UPS, il telefono e le altre sedi
-var ACCESI=['rack0','node0','node1','node2','ups0','workstation0','cont0','cont1','database0','phone0','sede','clienti'],NODI=['node0','node1','node2'],SRV=['rack0'].concat(NODI);
+var ACCESI=['node0','node1','node2','ups0','workstation0','cont0','cont1','database0','phone0','sede','clienti'],NODI=['node0','node1','node2'],SRV=NODI;
 function notte(q,e){if(e<=0)return;var c=q.c;c.save();ACCESI.forEach(function(n){c.beginPath();c.rect(-900,-900,3200,2600);q.forma(n).q.forEach(function(a,i){c[i?'lineTo':'moveTo'](a[0],a[1])});c.closePath();c.clip('evenodd')});c.fillStyle='rgba(5,3,9,'+.72*e+')';c.fillRect(-900,-900,3200,2600);c.restore();spento(q,'desk0',e);spento(q,'desk1',e)}
 function spento(q,n,e){var c=q.c;c.save();c.beginPath();AN[n].q.forEach(function(a,i){c[i?'lineTo':'moveTo'](a[0],a[1])});c.closePath();c.fillStyle='rgba(6,5,9,'+.92*e+')';c.fill();c.restore()}
 function spie(q,ns,col,t,e,r){ns.forEach(function(n){q.led(n,col,t,e,r)})}
 function bordi(q,ns,col,p,o){ns.forEach(function(n,i){q.contorno(n,col,Math.max(0,Math.min(1,p*(1+.3*i)-.3*i)),o)})}
 function numero(q,p,n,col,e){if(e<=0)return;var c=q.c,x=p[0],y=p[1]-16;c.save();c.globalAlpha=e;c.fillStyle='rgba(12,8,14,.92)';c.strokeStyle=col;c.lineWidth=1.3;c.beginPath();c.arc(x,y,8.5,0,7);c.fill();c.stroke();c.fillStyle='#fff';c.font='700 10.5px Inter,system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(n,x,y+.4);c.restore()}
+function esamina(q,col,t,e){NODI.forEach(function(n,i){q.scansione(n,col,t+i*.35,e)})}
 function cartelle(q,x,y,k,t){[[-32,3,VERDE],[0,-8,VERDE],[32,-7,'#8b7f8a']].forEach(function(a,i){var s=fra(k,i*.18,.45+i*.18);if(s>0)q.cartella(x+a[0]*s,y+a[1]*s+1.4*Math.sin(t*2+i),1.05*s,a[2],i===2)})}
 function avviso(q,e){if(e<=0)return;var c=q.c,k=mor(Math.min(1,e)),f=AN.phone0.q,z=f[0];c.save();c.globalAlpha=k;c.transform((f[1][0]-z[0])/43,(f[1][1]-z[1])/43,(f[3][0]-z[0])/86.4,(f[3][1]-z[1])/86.4,z[0],z[1]);c.translate(2.4,17-6*(1-k));c.fillStyle='#16a34a';c.beginPath();c.roundRect?c.roundRect(0,0,38,17,2.6):c.rect(0,0,38,17);c.fill();c.fillStyle='#fff';c.font='700 5.2px Inter,system-ui,sans-serif';c.fillText(T('Nuovo viaggio'),2.8,7.2,33);c.font='500 5px Inter,system-ui,sans-serif';c.fillText('08:00',2.8,13.6);c.restore()}
 var B='#eee3ea',CH='#ff8fa6',CZ='#8ec8ff',CV='#8fe3a8',CG='#ffd98a',GG='#9a8c9e';
@@ -158,13 +159,13 @@ function lung(r){var n=0;r.forEach(function(a){a.forEach(function(s){n+=T(s[0]).
 var Z0=lung(RETE0)-1,Z1=lung(RETE1),NR=lung(REGOLA),NB=NR-lung([REGOLA[3],REGOLA[4]]);
 
 // punti del plastico
-var UPS=AN.ups0.f,RACK=AN.rack0.f,N0=AN.node0.f,N1=AN.node1.f,N2=AN.node2.f,FW=[AN.firewall0.f[0],AN.firewall0.f[1]-14],SWI=AN.switch0.f,D0=AN.desk0.s,D1=AN.desk1.s,D2=AN.desk2.s,DB=AN.database0.f,TEL=AN.phone0.f,CON=AN.cont1.f,CLI=AN.database1.f,VPN=AN.punti.vpn;
+var UPS=AN.ups0.f,N0=AN.node0.f,N1=AN.node1.f,N2=AN.node2.f,FW=[AN.firewall0.f[0],AN.firewall0.f[1]-14],SWI=AN.switch0.f,D0=AN.desk0.s,D1=AN.desk1.s,D2=AN.desk2.s,DB=AN.database0.f,TEL=AN.phone0.f,CON=AN.cont1.f,CLI=AN.database1.f,VPN=AN.punti.vpn;
 // un punto dello schermo grande (u, v da 0 a 1) e l'inquadratura che contiene gli oggetti indicati
 function su(u,v){var a=QUAD,x=function(i){return (a[0][i]*(1-u)+a[1][i]*u)*(1-v)+(a[3][i]*(1-u)+a[2][i]*u)*v};return [x(0),x(1)]}
 function riq(ns,sopra,sotto,lato){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;ns.split(' ').forEach(function(n){GEO.f[n][0].match(/-?[\d.]+ -?[\d.]+/g).forEach(function(p){p=p.split(' ');x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])})});lato=lato==null?22:lato;return [x0-lato,Math.max(4,y0-(sopra==null?18:sopra)),x1+lato,y1+(sotto==null?14:sotto)]}
 var SCH0=su(.5,.5);
 // SV lo schermo (telefoni), SE i server, UF gli uffici, SS dai server allo schermo, TU tutto l'ufficio
-var SV=riq('workstation0',12,10,10),SE=riq('rack0 node2',40,20),UF=riq('desk0 desk1',46,14,24),SS=riq('rack0 workstation0',20,30,16),TU=riq('rack0 workstation0 desk0 desk1',20,16,16),RE=riq('firewall0 switch0 desk1 workstation0',20,20,30),FS=riq('firewall0 workstation0',20,40,56);
+var SV=riq('workstation0',12,10,10),SE=riq('ups0 node2',40,20),UF=riq('desk0 desk1',46,14,24),SS=riq('ups0 workstation0',20,30,16),TU=riq('ups0 workstation0 desk0 desk1',20,16,16),RE=riq('firewall0 switch0 desk1 workstation0',20,20,30),FS=riq('firewall0 workstation0',20,40,56);
 function sch(q,n,a,t,e){schermata(q,n,a,t,e==null?1:e)}
 // un passo: t testo, d secondi, f inquadratura, m quella per i telefoni (una sola, oppure [prima, dopo, quando]),
 // v disegno (q strumenti, t secondi, p avanzamento), b segnali [da, a, colore, inizio, durata, quanti]
@@ -175,25 +176,25 @@ blackout:{n:'Salta la corrente',v:['/monitor/','Apri la demo del monitor'],p:[
    sch(q,'monitor',{b:b,s:b?(p-.52)*4.4:0,c:1},t,fra(p,0,.08));if(b)q.schermo('workstation0',AMBRA,t,.18);q.targa(D1[0]+14,D1[1]+4,'Corrente assente',ROSSO,fra(p,.36,.5))},
   b:[[UPS,SCH0,AMBRA,.32,.2,3]]},
  {t:'L’UPS entra subito in funzione: server e monitor restano accesi.',d:5.4,f:SS,m:[SE,SV,.6],
-  v:function(q,t,p){notte(q,1);q.contorno('ups0',AMBRA,fra(p,0,.14));q.luce(UPS[0],UPS[1],34,AMBRA,.3+.12*Math.sin(t*5));q.onda(AN.ups0.b[0],AN.ups0.b[1],t,AMBRA,{una:1,r:70});q.flusso('ups',AMBRA,t,{n:2,v:60,e:fra(p,.08,.2)});q.flusso('ups2',AMBRA,t,{n:2,v:60,e:fra(p,.12,.24)});q.flusso('n1',AMBRA,t,{n:1,v:50,e:fra(p,.2,.3)});q.flusso('n2',AMBRA,t,{n:1,v:50,e:fra(p,.26,.36)});bordi(q,SRV,VERDE,fra(p,.18,.55),{a:.85});spie(q,SRV,VERDE,t,1,7);
+  v:function(q,t,p){notte(q,1);q.contorno('ups0',AMBRA,fra(p,0,.14));q.luce(UPS[0],UPS[1],34,AMBRA,.3+.12*Math.sin(t*5));q.onda(AN.ups0.b[0],AN.ups0.b[1],t,AMBRA,{una:1,r:70});q.flusso('ups',AMBRA,t,{n:2,v:60,e:fra(p,.08,.2)});q.flusso('n1',AMBRA,t,{n:1,v:50,e:fra(p,.2,.3)});q.flusso('n2',AMBRA,t,{n:1,v:50,e:fra(p,.26,.36)});bordi(q,SRV,VERDE,fra(p,.18,.55),{a:.85});spie(q,SRV,VERDE,t,1,7);
    sch(q,'monitor',{b:true,s:2+p*7,c:1-.03*p},t);if(p<.48)q.targa(AN.ups0.t[0]+4,AN.ups0.t[1]-2,'UPS a batteria',AMBRA,fra(p,.08,.18)*(1-fra(p,.42,.48)));else q.targa(AN.node1.t[0],AN.node1.t[1]-6,'Sempre accesi',VERDE,fra(p,.5,.6))},
   b:[[UPS,SCH0,AMBRA,.1,.2,3],[N2,SCH0,VERDE,.55,.2,3]]},
  {t:'Se la corrente non torna entro 30 secondi, i server si spengono in ordine, da soli.',d:5.2,f:SS,m:[SV,SE,.5],
-  v:function(q,t,p){notte(q,1);q.contorno('ups0',AMBRA,1,{a:.6});q.flusso('ups',AMBRA,t,{n:2,v:60});q.flusso('ups2',AMBRA,t,{n:2,v:60});spie(q,SRV,VERDE,t,1,7);['node2','node1','node0','rack0'].forEach(function(n,i){var k=fra(p,.12+i*.16,.24+i*.16);q.contorno(n,AMBRA,k,{a:.75});numero(q,AN[n].t,i+1,AMBRA,k)});sch(q,'monitor',{b:true,s:9+p*9,c:.97-.03*p},t)},
+  v:function(q,t,p){notte(q,1);q.contorno('ups0',AMBRA,1,{a:.6});q.flusso('ups',AMBRA,t,{n:2,v:60});spie(q,SRV,VERDE,t,1,7);['node2','node1','node0'].forEach(function(n,i){var k=fra(p,.12+i*.2,.26+i*.2);q.contorno(n,AMBRA,k,{a:.75});numero(q,AN[n].t,i+1,AMBRA,k)});sch(q,'monitor',{b:true,s:9+p*9,c:.97-.03*p},t)},
   b:[[UPS,SCH0,AMBRA,.02,.2,3]]},
  {t:'Qui torna dopo 18 secondi: i server non si sono mai fermati.',d:5,f:TU,m:[UF,SV,.55],
-  v:function(q,t,p){var k=1-fra(p,.06,.2),l=fra(p,.2,.35);notte(q,k);q.flusso('ups',VERDE,t,{n:2,v:60});q.flusso('ups2',VERDE,t,{n:2,v:60});q.flusso('desk0',VERDE,t,{n:4,e:l});q.flusso('desk1',VERDE,t,{n:5,e:l});spie(q,SRV,VERDE,t,1,7);q.contorno('ups0',VERDE,1);bordi(q,SRV,VERDE,1);q.contorno('desk0',VERDE,fra(p,.22,.42));q.contorno('desk1',VERDE,fra(p,.28,.48));
+  v:function(q,t,p){var k=1-fra(p,.06,.2),l=fra(p,.2,.35);notte(q,k);q.flusso('ups',VERDE,t,{n:2,v:60});q.flusso('desk0',VERDE,t,{n:4,e:l});q.flusso('desk1',VERDE,t,{n:5,e:l});spie(q,SRV,VERDE,t,1,7);q.contorno('ups0',VERDE,1);bordi(q,SRV,VERDE,1);q.contorno('desk0',VERDE,fra(p,.22,.42));q.contorno('desk1',VERDE,fra(p,.28,.48));
    sch(q,'monitor',{b:p<.3,f:1,s:18,c:.94+.02*p},t);q.contorno('workstation0',VERDE,fra(p,.32,.5),{a:.5});q.targa(D1[0]+14,D1[1]+4,'Corrente tornata',VERDE,fra(p,.25,.38))},
   b:[[UPS,SCH0,VERDE,.12,.2,4]]}]},
 samba:{n:'Una nuova collega',v:['/samba/','Apri la demo di Samba User Manager'],p:[
  {t:'Si crea l’accesso di Giulia e si scelgono le cartelle.',d:5.6,f:TU,m:SV,
   v:function(q,t,p){q.schermo('desk1',AMBRA,t,.5);q.contorno('desk1',AMBRA,fra(p,0,.2),{a:.7});q.lucchetto(D1[0],D1[1]+2,1.3,'#f6eff3');sch(q,'samba',{v:'nuovo',n:Math.min(1,Math.max(0,(p-.1)/.2)),k:[p>.42,p>.54,p>.66],g:p>.8},t,fra(p,0,.06));q.targa(D1[0]+16,D1[1]+36,'Postazione di Giulia',AMBRA,fra(p,.1,.2))},
-  b:[[su(.86,.84),RACK,BLU,.84,.16,3]]},
- {t:'Il server riceve utente e permessi, cartella per cartella.',d:4.8,f:SS,m:[riq('rack0',74,16,70),SV,.72],
-  v:function(q,t,p){q.contorno('rack0',BLU,fra(p,0,.2));q.scansione('rack0',BLU,t,1-fra(p,.6,.75));q.led('rack0',BLU,t,1,14);cartelle(q,AN.rack0.t[0],AN.rack0.t[1]-30,fra(p,.15,.75),t);sch(q,'samba',{v:'lista',n:fra(p,.62,.78)},t);q.targa(AN.rack0.d[0]-4,AN.rack0.d[1]-30,'Permessi applicati',VERDE,fra(p,.6,.72))},
-  b:[[su(.86,.84),RACK,BLU,0,.2,4],[RACK,SCH0,VERDE,.45,.18,3]]},
+  b:[[su(.86,.84),N1,BLU,.84,.16,3]]},
+ {t:'Il cluster riceve utente e permessi, cartella per cartella.',d:4.8,f:SS,m:[riq('node0 node2',62,16,24),SV,.72],
+  v:function(q,t,p){bordi(q,NODI,BLU,fra(p,0,.2));esamina(q,BLU,t,1-fra(p,.6,.75));spie(q,NODI,BLU,t,1,14);cartelle(q,AN.node1.t[0],AN.node1.t[1]-30,fra(p,.15,.75),t);sch(q,'samba',{v:'lista',n:fra(p,.62,.78)},t);q.targa(AN.node2.d[0]-4,AN.node2.d[1]-30,'Permessi applicati',VERDE,fra(p,.6,.72))},
+  b:[[su(.86,.84),N1,BLU,0,.2,4],[N1,SCH0,VERDE,.45,.18,3]]},
  {t:'Giulia trova le sue cartelle aperte. La contabilità resta chiusa.',d:5.2,f:TU,m:[UF,SV,.65],
-  v:function(q,t,p){q.flusso('-rack>desk1',VERDE,t,{n:9,v:250});q.led('rack0',VERDE,t,.8,6);q.schermo('desk1',VERDE,t,.6);q.contorno('desk1',VERDE,fra(p,.05,.25));sch(q,'samba',{v:'coll',n:fra(p,.42,.58)},t);cartelle(q,D1[0]+2,D1[1]-34,fra(p,.15,.65),t);q.targa(D1[0]+36,D1[1]-32,'Riservata',ROSA,fra(p,.55,.68))},
+  v:function(q,t,p){q.flusso('-cluster>desk1',VERDE,t,{n:9,v:250});spie(q,NODI,VERDE,t,.8,6);q.schermo('desk1',VERDE,t,.6);q.contorno('desk1',VERDE,fra(p,.05,.25));sch(q,'samba',{v:'coll',n:fra(p,.42,.58)},t);cartelle(q,D1[0]+2,D1[1]-34,fra(p,.15,.65),t);q.targa(D1[0]+36,D1[1]-32,'Riservata',ROSA,fra(p,.55,.68))},
   b:[[D1,SCH0,VERDE,.24,.2,3]]}]},
 indirizzi:{n:'Un server si ferma',v:['/address-manager/','Apri la demo di Address Manager'],p:[
  {t:'Un server si guasta e Address Manager lo segnala subito.',d:4.6,f:riq('node0 workstation0',20,40,24),m:[riq('node0 node2',50,30,40),SV,.52],
@@ -210,9 +211,9 @@ viaggio:{n:'Nasce un viaggio',v:['#progetti','Guarda BusItinera nei progetti'],p
  {t:'Dalla sede remota si registra un viaggio, attraverso la VPN.',d:5.2,f:riq('workstation0 sede',20,14,16),m:[riq('sede',26,14,60),SV,.72],
   v:function(q,t,p){q.schermo('desk2',BLU,t,1);q.contorno('desk2',BLU,fra(p,0,.2));q.flusso('-sede1',BLU,t,{n:2,v:70});q.tunnel('vpn',t,fra(p,.12,.35));q.flusso('-vpn',BLU,t,{n:10,v:280,e:fra(p,.2,.35)});q.lucchetto(VPN[0],VPN[1]-14,1.6,'#f6eff3');sch(q,'bus',{k:0,o:0},t,fra(p,0,.08));q.targa(VPN[0]+10,VPN[1]-10,'VPN cifrata',BLU,fra(p,.3,.45))},
   b:[[D2,SCH0,BLU,.72,.26,4]]},
- {t:'Compare nel calendario di BusItinera e il server in ufficio lo salva.',d:5.2,f:SS,m:[SV,SE,.62],
-  v:function(q,t,p){var k=fra(p,.5,.65);q.contorno('rack0',BLU,k);q.scansione('rack0',BLU,t,k*(1-fra(p,.8,.92)));q.led('rack0',k>.5?BLU:VERDE,t,1,k>.5?14:5);sch(q,'bus',{k:fra(p,.08,.28),o:fra(p,.84,.92)},t);if(p>.5)q.anello(AN.rack0.t[0],AN.rack0.t[1]-44,11,fra(p,.52,.82),p>.82?VERDE:BLU);q.targa(AN.rack0.d[0]-4,AN.rack0.d[1]-30,'Viaggio salvato',VERDE,fra(p,.8,.9))},
-  b:[[su(.7,.4),RACK,BLU,.32,.2,4],[RACK,SCH0,VERDE,.68,.18,2]]},
+ {t:'Compare nel calendario di BusItinera e il cluster in ufficio lo salva.',d:5.2,f:SS,m:[SV,SE,.62],
+  v:function(q,t,p){var k=fra(p,.5,.65);bordi(q,NODI,BLU,k);esamina(q,BLU,t,k*(1-fra(p,.8,.92)));spie(q,NODI,k>.5?BLU:VERDE,t,1,k>.5?14:5);sch(q,'bus',{k:fra(p,.08,.28),o:fra(p,.84,.92)},t);if(p>.5)q.anello(AN.node1.t[0],AN.node1.t[1]-44,11,fra(p,.52,.82),p>.82?VERDE:BLU);q.targa(AN.node2.d[0]-4,AN.node2.d[1]-30,'Viaggio salvato',VERDE,fra(p,.8,.9))},
+  b:[[su(.7,.4),N1,BLU,.32,.2,4],[N1,SCH0,VERDE,.68,.18,2]]},
  {t:'L’autista lo riceve sul telefono e il mezzo parte.',d:5.8,f:riq('workstation0 bus0 phone0 cont0',20,34,24),m:riq('bus0 phone0',40,40,26),
   v:function(q,t,p){var i,v,s=Math.sin(t*46)*(t<.9?1.4:0);sch(q,'bus',{k:1,o:1-fra(p,.1,.2)},t);q.flusso('tel',VERDE,t,{n:3,v:120});q.radio(AN.phone0.t[0],AN.phone0.t[1]-2,t,BLU);q.contorno('phone0',BLU,fra(p,0,.12),{dx:s});avviso(q,fra(p,.06,.16));q.contorno('bus0',VERDE,fra(p,.3,.45));q.percorso(AN.punti.strada,t,fra(p,.4,.75),ROSSO);if(p>.5)for(i=0;i<3;i++){v=(t*.7+i/3)%1;q.contorno('bus0',VERDE,1,{dx:56*v*v,dy:-7*v*v,a:(1-v)*.5})}q.targa(TEL[0]+20,TEL[1]-20,'Viaggio assegnato',BLU,fra(p,.1,.2))},
   b:[[SCH0,TEL,BLU,0,.16,3]]}]},
@@ -224,7 +225,7 @@ attacco:{n:'Un attacco da Internet',p:[
   v:function(q,t,p){sch(q,'codice',{f:'regole.yml',r:REGOLA,n:NB+(NR-NB)*Math.min(1,Math.max(0,(p-.12)/.55))},t);q.scudo(FW[0],FW[1],66,t+4.8,q.attacco(FW[0],FW[1],66,t+4.8,6,1.7),1);q.led('firewall0',AMBRA,t,1,14);q.targa(FW[0]+30,FW[1]-54,'Regola in arrivo',BLU,fra(p,.88,.96))},
   b:[[su(.4,.5),FW,BLU,.72,.24,5]]},
  {t:'Il firewall la applica: gli attacchi restano fuori, l’ufficio lavora.',d:5.6,f:RE,m:[riq('firewall0 switch0 desk0',50,14,40),SV,.72],
-  v:function(q,t,p){var k=fra(p,.2,.35);sch(q,'codice',{f:'regole.yml',r:REGOLA,e:p>.7?'✓ 0 accessi riusciti':p>.3?'✓ applicata al firewall':0},t);q.flusso('fw',VERDE,t,{n:3,e:k});q.flusso('rack',VERDE,t,{n:3,e:k});q.flusso('desk0',VERDE,t,{n:4,e:k});q.flusso('desk1',VERDE,t,{n:5,e:k});q.contorno('desk0',VERDE,fra(p,.3,.45),{a:.8});q.contorno('desk1',VERDE,fra(p,.34,.49),{a:.8});q.contorno('firewall0',VERDE,fra(p,0,.12));q.scudo(FW[0],FW[1],66,t,q.attacco(FW[0],FW[1],66,t+9.8,9,1.3),1);q.led('firewall0',VERDE,t,1,8);q.onda(FW[0],FW[1]+30,t,VERDE,{una:1,r:110});q.targa(FW[0]+30,FW[1]-54,'Accesso negato',ROSSO,fra(p,.2,.32))},
+  v:function(q,t,p){var k=fra(p,.2,.35);sch(q,'codice',{f:'regole.yml',r:REGOLA,e:p>.7?'✓ 0 accessi riusciti':p>.3?'✓ applicata al firewall':0},t);q.flusso('fw',VERDE,t,{n:3,e:k});q.flusso('cluster',VERDE,t,{n:3,e:k});q.flusso('desk0',VERDE,t,{n:4,e:k});q.flusso('desk1',VERDE,t,{n:5,e:k});q.contorno('desk0',VERDE,fra(p,.3,.45),{a:.8});q.contorno('desk1',VERDE,fra(p,.34,.49),{a:.8});q.contorno('firewall0',VERDE,fra(p,0,.12));q.scudo(FW[0],FW[1],66,t,q.attacco(FW[0],FW[1],66,t+9.8,9,1.3),1);q.led('firewall0',VERDE,t,1,8);q.onda(FW[0],FW[1]+30,t,VERDE,{una:1,r:110});q.targa(FW[0]+30,FW[1]-54,'Accesso negato',ROSSO,fra(p,.2,.32))},
   b:[[FW,SCH0,VERDE,.1,.2,3]]}]},
 ospiti:{n:'Un ospite in rete',p:[
  {t:'Un ospite si collega alla rete dell’ufficio.',d:4.2,f:RE,m:riq('switch0 desk0',40,20,24),
@@ -233,9 +234,9 @@ ospiti:{n:'Un ospite in rete',p:[
  {t:'Nel codice si aggiunge una rete separata per gli ospiti.',d:5,f:RE,m:SV,
   v:function(q,t,p){sch(q,'codice',{f:'ufficio.yml',r:p<.1?RETE0:RETE1,n:p<.1?null:Z0+(Z1-Z0)*Math.min(1,(p-.1)/.55)},t);q.flusso('-desk0',AMBRA,t,{n:5});q.led('switch0',AMBRA,t,1,8);var k=fra(p,.86,1);if(k>0)q.contorno('switch0',BLU,k)},
   b:[[su(.4,.45),SWI,BLU,.7,.22,5]]},
- {t:'Lo switch la crea: l’ospite naviga, i dati aziendali restano fuori portata.',d:5.6,f:RE,m:[riq('switch0 rack0',50,40,24),SV,.75],
-  v:function(q,t,p){sch(q,'codice',{f:'ufficio.yml',r:RETE1,e:p>.3?'✓ applicata allo switch':0},t);q.contorno('switch0',BLU,1-fra(p,.3,.5));var f=q.forma('switch0').led,i;q.c.save();q.c.globalCompositeOperation=q.AD;for(i=0;i<f.length;i++)q.luce(f[i][0],f[i][1],8,i%9<4?BLU:AMBRA,(.45+.4*Math.sin(t*9+i))*fra(p,0,.2));q.c.restore();q.flusso('-fw',AMBRA,t,{n:4});q.flusso('-desk0',AMBRA,t,{n:4});q.contorno('rack0',BLU,fra(p,.05,.3));q.led('rack0',BLU,t,.9,6);
-   var v=q.via('rack'),w=(t*.8)%1,a=v.a(Math.min(.76,w)),m=AN.punti.muro;if(w<.77){q.c.save();q.c.globalCompositeOperation=q.AD;q.luce(a[0],a[1],16,AMBRA,.95);q.c.restore()}else q.scintille(m[0],m[1],(w-.77)/.8,ROSSO,{una:1,n:14,vita:.42});q.barriera(m[0],m[1],t,ROSSO);q.lucchetto(AN.rack0.t[0],AN.rack0.t[1]-40,1.6,BLU);if(p<.36)q.targa(AN.switch0.t[0]+30,AN.switch0.t[1]-10,'Rete ospiti creata',BLU,fra(p,.03,.14)*(1-fra(p,.3,.36)));else q.targa(m[0]+14,m[1]-4,'Accesso bloccato',ROSSO,fra(p,.38,.5))},
+ {t:'Lo switch la crea: l’ospite naviga, i dati aziendali restano fuori portata.',d:5.6,f:RE,m:[riq('switch0 node0 node2',50,40,24),SV,.75],
+  v:function(q,t,p){sch(q,'codice',{f:'ufficio.yml',r:RETE1,e:p>.3?'✓ applicata allo switch':0},t);q.contorno('switch0',BLU,1-fra(p,.3,.5));var f=q.forma('switch0').led,i;q.c.save();q.c.globalCompositeOperation=q.AD;for(i=0;i<f.length;i++)q.luce(f[i][0],f[i][1],8,i%9<4?BLU:AMBRA,(.45+.4*Math.sin(t*9+i))*fra(p,0,.2));q.c.restore();q.flusso('-fw',AMBRA,t,{n:4});q.flusso('-desk0',AMBRA,t,{n:4});bordi(q,NODI,BLU,fra(p,.05,.3));spie(q,NODI,BLU,t,.9,6);
+   var v=q.via('cluster'),w=(t*.8)%1,a=v.a(Math.min(0.80,w)),m=AN.punti.muro;if(w<0.81){q.c.save();q.c.globalCompositeOperation=q.AD;q.luce(a[0],a[1],16,AMBRA,.95);q.c.restore()}else q.scintille(m[0],m[1],(w-0.81)/.8,ROSSO,{una:1,n:14,vita:.42});q.barriera(m[0],m[1],t,ROSSO);q.lucchetto(AN.node1.t[0],AN.node1.t[1]-40,1.6,BLU);if(p<.36)q.targa(AN.switch0.t[0]+30,AN.switch0.t[1]-10,'Rete ospiti creata',BLU,fra(p,.03,.14)*(1-fra(p,.3,.36)));else q.targa(m[0]+14,m[1]-4,'Accesso bloccato',ROSSO,fra(p,.38,.5))},
   b:[[SWI,SCH0,VERDE,.1,.2,3]]}]},
 aggiornamento:{n:'Esce una nuova versione',p:[
  {t:'Una nuova versione viene scritta e provata.',d:4.8,f:riq('node0 cont0 workstation0',20,30,20),m:SV,
@@ -254,18 +255,18 @@ backup:{n:'Un errore nei dati',p:[
  {t:'Un errore danneggia i dati del gestionale.',d:4.6,f:riq('workstation0 database0',20,30,40),m:[SV,riq('cont0 database0',50,16,50),.4],
   v:function(q,t,p){sch(q,'codice',{f:'gestionale',r:GUASTO,n:lung(GUASTO)*Math.min(1,Math.max(0,p-.06)/.3),x:p>.2},t,fra(p,0,.08));q.buio('database0',.35+.25*Math.sin(t*7),t);q.led('database0',ROSSO,t,1,20);q.scintille(DB[0]-16,DB[1]-20,t,ROSSO,{ogni:1.1,n:24});for(var i=0;i<9;i++){var v=(t*.55+caso(i))%1;q.cubo(DB[0]+(caso(i+4)-.5)*96*(.3+v),DB[1]-6-68*v+30*caso(i),4.8,ROSSO,Math.sin(v*PI)*.9)}q.targa(DB[0]+22,DB[1]-40,'Dati danneggiati',ROSSO,fra(p,.2,.32))},
   b:[[DB,SCH0,ROSSO,.05,.2,3]]},
- {t:'Il server in ufficio conserva la copia della notte.',d:4.8,f:riq('rack0 database0 workstation0',20,20,56),m:[SE,SV,.75],
-  v:function(q,t,p){q.buio('database0',1,t);q.led('database0',ROSSO,t,.6,5);q.contorno('rack0',BLU,1);q.scansione('rack0',BLU,t,1-fra(p,.55,.7));q.led('rack0',BLU,t,1,14);sch(q,'codice',{f:'backup.sh',r:COPIA,n:lung(COPIA)*(p<.7?.32*Math.min(1,p/.3):.32+.68*Math.min(1,(p-.7)/.22))},t);if(p>.3)q.doc(AN.rack0.t[0],AN.rack0.t[1]-44+14*(1-fra(p,.3,.5)),1.4,BLU,fra(p,.3,.5),{ok:p>.55});q.targa(AN.rack0.d[0]-4,AN.rack0.d[1]-30,'Copia trovata',VERDE,fra(p,.5,.6))},
-  b:[[SCH0,RACK,BLU,.02,.18,2],[RACK,SCH0,VERDE,.54,.16,3]]},
- {t:'I dati tornano al loro posto, blocco dopo blocco.',d:5.8,f:riq('rack0 database0 workstation0',20,20,56),m:riq('cont0 database0',64,20,60),
-  v:function(q,t,p){var i,v,f=q.forma('database0'),c=q.c,ok=p>.8,h=f.y1-(f.y1-f.y0)*fra(p,.12,.8);q.contorno('rack0',ok?VERDE:BLU,1);q.led('rack0',ok?VERDE:BLU,t,1,14);sch(q,'codice',{f:'backup.sh',r:COPIA,e:ok?'✓ dati completi':0},t);if(!ok)for(i=0;i<14;i++){v=(p*1.25-.1-i*.055)/.25;if(v<=0||v>=1)continue;v*=v;q.cubo(DB[0]+(caso(i)-.5)*40,AN.punti.cielo[0]+v*(AN.punti.cielo[1]-AN.punti.cielo[0]),6,BLU,1)}q.led('database0',ok?VERDE:BLU,t,1,ok?6:14);c.save();c.beginPath();c.rect(f.x0-4,h,f.x1-f.x0+8,f.y1-h+4);c.clip();q.contorno('database0',ok?VERDE:BLU,1);c.restore();q.anello(DB[0]+56,DB[1]+4,11,fra(p,.12,.8),ok?VERDE:BLU);if(ok){q.onda(AN.database0.b[0],AN.database0.b[1],t-4.7,VERDE,{una:1,r:90});q.contorno('cont1',VERDE,fra(p,.82,.95));q.contorno('cont0',VERDE,fra(p,.84,.97))}q.targa(DB[0]+26,DB[1]-44,ok?'Di nuovo al lavoro':'Ripristino in corso',ok?VERDE:BLU,ok?fra(p,.82,.9):fra(p,.1,.2)*(1-fra(p,.75,.8)))},
-  b:[[RACK,DB,BLU,0,.22,6],[RACK,DB,BLU,.22,.22,6],[RACK,DB,BLU,.44,.22,6]]}]}
+ {t:'Il cluster in ufficio conserva la copia della notte.',d:4.8,f:riq('ups0 node0 database0 workstation0',20,20,56),m:[SE,SV,.75],
+  v:function(q,t,p){q.buio('database0',1,t);q.led('database0',ROSSO,t,.6,5);bordi(q,NODI,BLU,1);esamina(q,BLU,t,1-fra(p,.55,.7));spie(q,NODI,BLU,t,1,14);sch(q,'codice',{f:'backup.sh',r:COPIA,n:lung(COPIA)*(p<.7?.32*Math.min(1,p/.3):.32+.68*Math.min(1,(p-.7)/.22))},t);if(p>.3)q.doc(AN.node1.t[0],AN.node1.t[1]-44+14*(1-fra(p,.3,.5)),1.4,BLU,fra(p,.3,.5),{ok:p>.55});q.targa(AN.node2.d[0]-4,AN.node2.d[1]-30,'Copia trovata',VERDE,fra(p,.5,.6))},
+  b:[[SCH0,N1,BLU,.02,.18,2],[N1,SCH0,VERDE,.54,.16,3]]},
+ {t:'I dati tornano al loro posto, blocco dopo blocco.',d:5.8,f:riq('ups0 node0 database0 workstation0',20,20,56),m:riq('cont0 database0',64,20,60),
+  v:function(q,t,p){var i,v,f=q.forma('database0'),c=q.c,ok=p>.8,h=f.y1-(f.y1-f.y0)*fra(p,.12,.8);bordi(q,NODI,ok?VERDE:BLU,1);spie(q,NODI,ok?VERDE:BLU,t,1,14);sch(q,'codice',{f:'backup.sh',r:COPIA,e:ok?'✓ dati completi':0},t);if(!ok)for(i=0;i<14;i++){v=(p*1.25-.1-i*.055)/.25;if(v<=0||v>=1)continue;v*=v;q.cubo(DB[0]+(caso(i)-.5)*40,AN.punti.cielo[0]+v*(AN.punti.cielo[1]-AN.punti.cielo[0]),6,BLU,1)}q.led('database0',ok?VERDE:BLU,t,1,ok?6:14);c.save();c.beginPath();c.rect(f.x0-4,h,f.x1-f.x0+8,f.y1-h+4);c.clip();q.contorno('database0',ok?VERDE:BLU,1);c.restore();q.anello(DB[0]+56,DB[1]+4,11,fra(p,.12,.8),ok?VERDE:BLU);if(ok){q.onda(AN.database0.b[0],AN.database0.b[1],t-4.7,VERDE,{una:1,r:90});q.contorno('cont1',VERDE,fra(p,.82,.95));q.contorno('cont0',VERDE,fra(p,.84,.97))}q.targa(DB[0]+26,DB[1]-44,ok?'Di nuovo al lavoro':'Ripristino in corso',ok?VERDE:BLU,ok?fra(p,.82,.9):fra(p,.1,.2)*(1-fra(p,.75,.8)))},
+  b:[[N1,DB,BLU,0,.22,6],[N1,DB,BLU,.22,.22,6],[N1,DB,BLU,.44,.22,6]]}]}
 };
 var ORDINE=['blackout','samba','indirizzi','viaggio','attacco','ospiti','aggiornamento','backup'],
-DI={ups:'blackout',firewall:'attacco',server:'backup',cluster:'indirizzi','switch':'ospiti',uffici:'samba',sede:'viaggio',editor:'aggiornamento',database:'backup',container:'aggiornamento',app:'viaggio',busitinera:'viaggio',istanze:'aggiornamento'};
+DI={ups:'blackout',firewall:'attacco',cluster:'indirizzi','switch':'ospiti',uffici:'samba',sede:'viaggio',editor:'aggiornamento',database:'backup',container:'aggiornamento',app:'viaggio',busitinera:'viaggio',istanze:'aggiornamento'};
 
 // cavi e oggetti da accendere per ogni voce del plastico
-var REL={ups:[['ups','ups2'],['ups0']],firewall:[['fw','vpn'],['firewall0']],server:[['rack','ups'],['rack0']],cluster:[['cluster','n1','n2','app'],NODI],'switch':[['fw','rack','cluster','desk0','desk1'],['switch0']],uffici:[['desk0','desk1'],['desk0','desk1']],sede:[['vpn','sede1'],['firewall1','desk2','switch1']],editor:[['schermo'],['workstation0']],database:[['db'],['database0']],container:[['app','db'],['cont0','cont1']],app:[['tel'],['phone0']],busitinera:[[],['bus0']],istanze:[['clienti'],['cont2','cont3','cont4','cont5','database1']]};
+var REL={ups:[['ups','n1','n2'],['ups0']],firewall:[['fw','vpn'],['firewall0']],cluster:[['cluster','n1','n2','app'],NODI],'switch':[['fw','cluster','desk0','desk1'],['switch0']],uffici:[['desk0','desk1'],['desk0','desk1']],sede:[['vpn','sede1'],['firewall1','desk2','switch1']],editor:[['schermo'],['workstation0']],database:[['db'],['database0']],container:[['app','db'],['cont0','cont1']],app:[['tel'],['phone0']],busitinera:[[],['bus0']],istanze:[['clienti'],['cont2','cont3','cont4','cont5','database1']]};
 
 // ---------------------------------------------------------------- la regia
 var scena=document.getElementById('top'),$=function(q){return scena.querySelector(q)},esplora=$('.esplora'),presa=$('.presa'),mondo=$('.mondo'),svg=$('.vivo'),spiega=document.getElementById('spiega'),
