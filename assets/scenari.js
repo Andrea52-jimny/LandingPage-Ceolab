@@ -1,4 +1,4 @@
-// Scenari della scena iniziale: Sistemi e Codice vanno in scena insieme, e quello che succede da una parte arriva dall'altra.
+// Scenari della scena iniziale: un unico plastico con server, ufficio e software, dove ogni cosa reagisce alle altre.
 // La pagina definisce window.PLASTICO={D:elementi, H:[occhiello,titolo,testo]}; il motore grafico e' in plastico.js.
 (function(){
 if(!window.Plastico||!window.PLASTICO)return;
@@ -16,9 +16,9 @@ var EN={
 'Dal codice ai server, e dai server a ogni cliente, senza fermare chi lavora.':'From the code to the servers, and from the servers to each client, without stopping anyone’s work.',
 'Il programma e la copia di sicurezza stanno in posti diversi: quando serve, la seconda rimette a posto il primo.':'The program and its backup live in different places: when needed, the second restores the first.',
 'Apri la demo del monitor':'Open the monitor demo','Apri la demo di Samba User Manager':'Open the Samba User Manager demo','Apri la demo di Address Manager':'Open the Address Manager demo','Guarda BusItinera nei progetti':'See BusItinera in the projects',
-'Sistemi + Codice':'Systems + Code','Prossimo scenario':'Next scenario','Rivedi':'Replay',
+'Scenario':'Scenario','di':'of','Prossimo scenario':'Next scenario','Rivedi':'Replay',
 'Salta la corrente: luci e postazioni si spengono.':'The power goes out: lights and workstations go off.',
-'L’UPS entra subito in funzione e tiene accesi i server.':'The UPS kicks in at once and keeps the servers on.',
+'L’UPS entra subito in funzione: server e monitor restano accesi.':'The UPS kicks in at once: servers and monitor stay on.',
 'Se la corrente non torna entro 30 secondi, i server si spengono in ordine, da soli.':'If power isn’t back within 30 seconds, the servers shut down in order, on their own.',
 'Qui torna dopo 18 secondi: i server non si sono mai fermati.':'Here it returns after 18 seconds: the servers never stopped.',
 'Corrente assente':'No power','UPS a batteria':'UPS on battery','Sempre accesi':'Still running','Corrente tornata':'Power is back',
@@ -64,7 +64,7 @@ function T(s){return inglese&&EN[s]||s}
 // ---------------------------------------------------------------- lo schermo sulla scrivania
 // ogni programma disegna su una tela 500x264, poi riportata in prospettiva sul monitor del plastico
 var UW=500,UH=264,tavola=document.createElement('canvas'),u=null,
-QUAD=[[915.4,63.4],[1083.2,106.9],[1076.2,196.7],[911.4,154.1]],
+GEO=Plastico.G.scena,AN=GEO.a,QUAD=AN.workstation0.q,
 FO='#111314',CA='#1c2124',CB='#262c30',TX='#f1f3f2',MU='#93a0a6',GV='#4cc38a',GA='#f6b73c',GR='#f2555a';
 function proietta(q){ // quadrato unitario -> quadrilatero
   var a=q[0],b=q[1],c=q[2],d=q[3],sx=a[0]-b[0]+c[0]-d[0],sy=a[1]-b[1]+c[1]-d[1],x1=b[0]-c[0],x2=d[0]-c[0],y1=b[1]-c[1],y2=d[1]-c[1],k=x1*y2-x2*y1,g=(sx*y2-x2*sy)/k,h=(x1*sy-sx*y1)/k;
@@ -129,7 +129,7 @@ codice:function(a,t){rt(0,0,UW,UH,0,'#231c25');rt(0,0,UW,30,0,'#352c38');[ROSSO,
   if(Math.sin(t*8)>-.3){u.fillStyle=ROSA;u.fillRect(fx+2,fy-13,8.5,17)}
   rt(0,UH-28,UW,28,0,a.e?'#14714a':a.x?'#b3202f':'#a81d44');tx(a.e?T(a.e):'main',14,UH-9,13.5,{w:700,c:'#fff',max:380})}
 };
-function schermata(q,n,a,t,e){if(e<=0)return;var c=q.c,d=Math.min(3,Math.max(1.4,q.z*.36)),i,N=26;
+function schermata(q,n,a,t,e){if(e<=0)return;var c=q.c,d=Math.min(3,Math.max(1.4,q.z*.7)),i,N=26;
   if(!u)u=tavola.getContext('2d');var W=Math.round(UW*d),V=Math.round(UH*d);if(tavola.width!==W||tavola.height!==V){tavola.width=W;tavola.height=V}
   u.setTransform(W/UW,0,0,V/UH,0,0);u.globalAlpha=1;SCH[n](a,t);
   c.save();c.globalAlpha=e;for(i=0;i<N;i++){var s0=i/N,s1=(i+1)/N,p=PR(s0,0),r=PR(s1,0),b=PR(s0,1),w=W/N,k=i<N-1?1:0;c.save();c.transform((r[0]-p[0])/w,(r[1]-p[1])/w,(b[0]-p[0])/V,(b[1]-p[1])/V,p[0],p[1]);c.drawImage(tavola,i*w,0,w+k,V,0,0,w+k,V);c.restore()}
@@ -137,15 +137,15 @@ function schermata(q,n,a,t,e){if(e<=0)return;var c=q.c,d=Math.min(3,Math.max(1.4
   var g=c.createLinearGradient(QUAD[0][0],QUAD[0][1],QUAD[2][0],QUAD[2][1]);g.addColorStop(0,'rgba(255,255,255,.07)');g.addColorStop(.42,'rgba(255,255,255,.015)');g.addColorStop(.43,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();QUAD.forEach(function(a,i){c[i?'lineTo':'moveTo'](a[0],a[1])});c.fill();c.restore()}
 
 // ---------------------------------------------------------------- pezzi ricorrenti del plastico
-var ACCESI=['rack0','node0','node1','node2','ups0'];
-function sagoma(q,n){q.forma(n).q.forEach(function(a,i){q.c[i?'lineTo':'moveTo'](a[0],a[1])});q.c.closePath()}
-// buio in ufficio: tutto tranne quello che sta sotto l'UPS
-function notte(q,e){if(e<=0)return;var c=q.c;c.save();ACCESI.forEach(function(n){c.beginPath();c.rect(-600,-600,2600,2000);sagoma(q,n);c.clip('evenodd')});c.fillStyle='rgba(5,3,9,'+.76*e+')';c.fillRect(-600,-600,2600,2000);c.restore()}
-function spento(q,n,e){if(e<=0)return;var c=q.c;c.save();c.beginPath();(n==='desk0'?[[396,250],[434,240],[435,266],[398,277]]:[[503,220],[539,210],[541,236],[505,247]]).forEach(function(a,i){c[i?'lineTo':'moveTo'](a[0],a[1])});c.closePath();c.fillStyle='rgba(6,5,9,'+.9*e+')';c.fill();c.restore()}
+// quello che resta acceso quando manca la corrente in ufficio: cio' che sta sotto l'UPS, il telefono e le altre sedi
+var ACCESI=['rack0','node0','node1','node2','ups0','workstation0','cont0','cont1','database0','phone0','sede','clienti'],NODI=['node0','node1','node2'],SRV=['rack0'].concat(NODI);
+function notte(q,e){if(e<=0)return;var c=q.c;c.save();ACCESI.forEach(function(n){c.beginPath();c.rect(-900,-900,3200,2600);q.forma(n).q.forEach(function(a,i){c[i?'lineTo':'moveTo'](a[0],a[1])});c.closePath();c.clip('evenodd')});c.fillStyle='rgba(5,3,9,'+.72*e+')';c.fillRect(-900,-900,3200,2600);c.restore();spento(q,'desk0',e);spento(q,'desk1',e)}
+function spento(q,n,e){var c=q.c;c.save();c.beginPath();AN[n].q.forEach(function(a,i){c[i?'lineTo':'moveTo'](a[0],a[1])});c.closePath();c.fillStyle='rgba(6,5,9,'+.92*e+')';c.fill();c.restore()}
 function spie(q,ns,col,t,e,r){ns.forEach(function(n){q.led(n,col,t,e,r)})}
-function numero(q,x,y,n,col,e){if(e<=0)return;var c=q.c;c.save();c.globalAlpha=e;c.fillStyle='rgba(12,8,14,.92)';c.strokeStyle=col;c.lineWidth=1.3;c.beginPath();c.arc(x,y,7.5,0,7);c.fill();c.stroke();c.fillStyle='#fff';c.font='700 9.5px Inter,system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(n,x,y+.4);c.restore()}
-function cartelle(q,x,y,k,t){[[-34,2,VERDE],[0,-9,VERDE],[34,2,'#8b7f8a']].forEach(function(a,i){var s=fra(k,i*.18,.45+i*.18);if(s>0)q.cartella(x+a[0]*s,y+a[1]*s+1.4*Math.sin(t*2+i),1.1*s,a[2],i===2)})}
-function avviso(q,t,e){if(e<=0)return;var c=q.c,k=mor(Math.min(1,e));c.save();c.globalAlpha=k;c.transform(.965,.266,-.12,.985,1027.5,247-5*(1-k));c.fillStyle='#16a34a';c.beginPath();c.roundRect?c.roundRect(0,0,33,15,2.4):c.rect(0,0,33,15);c.fill();c.fillStyle='#fff';c.font='700 4.6px Inter,system-ui,sans-serif';c.fillText(T('Nuovo viaggio'),2.6,6.3,28);c.font='500 4.2px Inter,system-ui,sans-serif';c.fillText('08:00',2.6,11.8);c.restore()}
+function bordi(q,ns,col,p,o){ns.forEach(function(n,i){q.contorno(n,col,Math.max(0,Math.min(1,p*(1+.3*i)-.3*i)),o)})}
+function numero(q,p,n,col,e){if(e<=0)return;var c=q.c,x=p[0],y=p[1]-16;c.save();c.globalAlpha=e;c.fillStyle='rgba(12,8,14,.92)';c.strokeStyle=col;c.lineWidth=1.3;c.beginPath();c.arc(x,y,8.5,0,7);c.fill();c.stroke();c.fillStyle='#fff';c.font='700 10.5px Inter,system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(n,x,y+.4);c.restore()}
+function cartelle(q,x,y,k,t){[[-32,3,VERDE],[0,-8,VERDE],[32,-7,'#8b7f8a']].forEach(function(a,i){var s=fra(k,i*.18,.45+i*.18);if(s>0)q.cartella(x+a[0]*s,y+a[1]*s+1.4*Math.sin(t*2+i),1.05*s,a[2],i===2)})}
+function avviso(q,e){if(e<=0)return;var c=q.c,k=mor(Math.min(1,e)),z=AN.phone0.q[0];c.save();c.globalAlpha=k;c.transform(.993,-.158,-.05,1,z[0]+2.2,z[1]+14-6*(1-k));c.fillStyle='#16a34a';c.beginPath();c.roundRect?c.roundRect(0,0,38,17,2.6):c.rect(0,0,38,17);c.fill();c.fillStyle='#fff';c.font='700 5.2px Inter,system-ui,sans-serif';c.fillText(T('Nuovo viaggio'),2.8,7.2,33);c.font='500 5px Inter,system-ui,sans-serif';c.fillText('08:00',2.8,13.6);c.restore()}
 var B='#eee3ea',CH='#ff8fa6',CZ='#8ec8ff',CV='#8fe3a8',CG='#ffd98a',GG='#9a8c9e';
 function reg(n){var r=[];for(var i=0;i<n;i++)r.push([['02:1'+i%10+' ',GG],['203.0.113.'+[7,21,7,64,7,18,7,93][i%8]+' ',CG],['accesso rifiutato',CH]]);return r}
 var REGOLA=[[['# regole del firewall',GG]],[['regole',CH],[':']],[['  '],['consenti',CZ],[': '],['[vpn, web]',CG]],[['  '],['blocca',CZ],[':']],[['    - '],['203.0.113.0/24',CV]]],
@@ -155,215 +155,181 @@ PROVE=[[['# prove prima di pubblicare',GG]],[['$ ',CH],['./prove 2.4']],[['✓ '
 GUASTO=[[['$ ',CH],['./gestionale']],[['ERRORE ',CH],['tabella viaggi danneggiata',B]]],
 COPIA=[[['$ ',CH],['./backup.sh']],[['✓ ',CV],['copia delle 02:00 trovata']],[['ripristino',CZ],[' …']]];
 function lung(r){var n=0;r.forEach(function(a){a.forEach(function(s){n+=T(s[0]).length})});return n}
-var N0=lung(RETE0)-1,N1=lung(RETE1),NR=lung(REGOLA),NB=NR-lung([REGOLA[3],REGOLA[4]]),EDI=[997,130,70];
+var Z0=lung(RETE0)-1,Z1=lung(RETE1),NR=lung(REGOLA),NB=NR-lung([REGOLA[3],REGOLA[4]]);
 
-// un passo: t testo, d secondi, x dove cade il confine (50 = meta' e meta'), m la parte da mostrare sui telefoni ('s', 'c' o ['s','c',quando]),
-// s e c: inquadratura f=[x,y,raggio] e disegno d(q strumenti, t secondi, p avanzamento), b: segnali che passano da una parte all'altra [da,punto,a,punto,colore,inizio,durata,quanti]
-var RACK=[326,190],SCHERMO=[997,130];
+// punti del plastico
+var UPS=AN.ups0.f,RACK=AN.rack0.f,N0=AN.node0.f,N1=AN.node1.f,N2=AN.node2.f,FW=[AN.firewall0.f[0],AN.firewall0.f[1]-14],SWI=AN.switch0.f,D0=AN.desk0.s,D1=AN.desk1.s,D2=AN.desk2.s,DB=AN.database0.f,TEL=AN.phone0.f,CON=AN.cont1.f,CLI=AN.database1.f,SCH0=[620,140];
+// inquadrature [x0,y0,x1,y1]: SV lo schermo (telefoni), SE i server, UF gli uffici
+var SV=[448,28,800,238],SE=[160,165,470,345],UF=[225,185,505,430];
+function sch(q,n,a,t,e){schermata(q,n,a,t,e==null?1:e)}
+// un passo: t testo, d secondi, f inquadratura, m quella per i telefoni (una sola, oppure [prima, dopo, quando]),
+// v disegno (q strumenti, t secondi, p avanzamento), b segnali [da, a, colore, inizio, durata, quanti]
 var S={
-blackout:{n:'Salta la corrente',x:'Il monitor che ho sviluppato legge i dati dell’UPS e racconta il blackout in tempo reale, mentre i server restano accesi.',v:['/monitor/','Apri la demo del monitor'],p:[
- {t:'Salta la corrente: luci e postazioni si spengono.',d:4.2,x:54,m:['s','c',.62],
-  s:{f:[350,262,150],d:function(q,t,p){var k=p<.2?0:p<.34?(caso(Math.floor(t*20))>.5?1:.25):1;if(p<.2){q.flusso(5,VERDE,t,{n:3});q.flusso(11,VERDE,t,{n:3})}notte(q,k);spento(q,'desk0',k);spento(q,'desk1',k);if(p>.2){q.scintille(416,232,t-.85,AMBRA,{una:1,n:26,vita:.9});q.scintille(522,204,t-1,AMBRA,{una:1,n:22,vita:.9})}spie(q,['rack0','node0','node1','node2'],VERDE,t,k*.9,6);q.targa(436,248,'Corrente assente',ROSSO,fra(p,.36,.5))}},
-  c:{f:EDI,d:function(q,t,p){var b=p>.52;schermata(q,'monitor',{b:b,s:b?(p-.52)*4.2:0,c:1},t,fra(p,0,.08));if(b)q.schermo('workstation0',AMBRA,t,.25)}},
-  b:[['s',[200,335],'c',SCHERMO,AMBRA,.3,.22,3]]},
- {t:'L’UPS entra subito in funzione e tiene accesi i server.',d:5.2,x:50,m:['s','c',.6],
-  s:{f:[318,238,142],d:function(q,t,p){notte(q,1);spento(q,'desk0',1);spento(q,'desk1',1);q.contorno('ups0',AMBRA,fra(p,0,.15));q.onda(192,366,t,AMBRA,{una:1,r:60});q.flusso(9,AMBRA,t,{n:5,v:110,e:fra(p,.05,.2)});q.flusso(10,AMBRA,t,{n:2,v:60,e:fra(p,.2,.35)});q.flusso(3,AMBRA,t,{n:2,e:fra(p,.3,.4)});q.flusso(4,AMBRA,t,{n:2,e:fra(p,.3,.4)});q.contorno('rack0',VERDE,fra(p,.18,.4),{a:.8});['node0','node1','node2'].forEach(function(n,i){q.contorno(n,VERDE,fra(p,.3+i*.06,.5+i*.06),{a:.8})});spie(q,['rack0','node0','node1','node2'],VERDE,t,1,7);q.luce(196,352,26,AMBRA,.35+.15*Math.sin(t*5));q.targa(p<.5?204:385,p<.5?336:160,p<.5?'UPS a batteria':'Sempre accesi',p<.5?AMBRA:VERDE,p<.5?fra(p,.08,.2)*(1-fra(p,.44,.5)):fra(p,.52,.62))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'monitor',{b:true,s:2+p*7,c:1-.03*p},t,1)}},
-  b:[['s',[200,335],'c',SCHERMO,AMBRA,.1,.2,3],['s',RACK,'c',SCHERMO,VERDE,.5,.2,3]]},
- {t:'Se la corrente non torna entro 30 secondi, i server si spengono in ordine, da soli.',d:5.2,x:46,m:['c','s',.5],
-  s:{f:[380,200,120],d:function(q,t,p){notte(q,1);spento(q,'desk0',1);spento(q,'desk1',1);q.flusso(9,AMBRA,t,{n:5,v:110});spie(q,['rack0','node0','node1','node2'],VERDE,t,1,7);[['node2',505,128],['node1',471,137],['node0',435,146],['rack0',330,112]].forEach(function(a,i){var k=fra(p,.12+i*.16,.24+i*.16);q.contorno(a[0],AMBRA,k,{a:.75});numero(q,a[1],a[2],i+1,AMBRA,k)});}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'monitor',{b:true,s:9+p*9,c:.97-.03*p},t,1)}},
-  b:[['s',[200,335],'c',SCHERMO,AMBRA,.05,.2,3]]},
- {t:'Qui torna dopo 18 secondi: i server non si sono mai fermati.',d:5,x:50,m:['s','c',.55],
-  s:{f:[350,258,150],d:function(q,t,p){var k=1-fra(p,.06,.2);notte(q,k);spento(q,'desk0',k);spento(q,'desk1',k);q.flusso(9,VERDE,t,{n:4,v:110,e:fra(p,.1,.2)});q.flusso('-1>5',VERDE,t,{n:7,e:fra(p,.2,.35)});q.flusso(11,VERDE,t,{n:4,e:fra(p,.2,.35)});spie(q,['rack0','node0','node1','node2'],VERDE,t,1,7);q.contorno('ups0',VERDE,1);q.contorno('rack0',VERDE,1);['node0','node1','node2'].forEach(function(n){q.contorno(n,VERDE,1)});q.contorno('desk0',VERDE,fra(p,.22,.42));q.contorno('desk1',VERDE,fra(p,.28,.48));q.targa(436,248,'Corrente tornata',VERDE,fra(p,.25,.38))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'monitor',{b:p<.3,f:1,s:18,c:.94+.02*p},t,1);if(p>.3){q.contorno('workstation0',VERDE,fra(p,.32,.5),{a:.6})}}},
-  b:[['s',[200,335],'c',SCHERMO,VERDE,.12,.2,4]]}]},
-samba:{n:'Una nuova collega',x:'Con Samba User Manager utenti e permessi si gestiscono da una pagina: il server li applica subito alle cartelle.',v:['/samba/','Apri la demo di Samba User Manager'],p:[
- {t:'Si crea l’accesso di Giulia e si scelgono le cartelle.',d:5.4,x:42,m:'c',
-  s:{f:[520,255,80],d:function(q,t,p){q.schermo('desk1',AMBRA,t,.45);q.contorno('desk1',AMBRA,fra(p,0,.2),{a:.7});q.lucchetto(522,192,1.3,'#f6eff3');q.targa(546,232,'Postazione di Giulia',AMBRA,fra(p,.1,.2))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'samba',{v:'nuovo',n:Math.min(1,Math.max(0,(p-.1)/.2)),k:[p>.42,p>.54,p>.66],g:p>.8},t,fra(p,0,.06))}},
-  b:[['c',[1040,175],'s',RACK,BLU,.84,.16,3]]},
- {t:'Il server riceve utente e permessi, cartella per cartella.',d:4.8,x:55,m:['s','c',.72],
-  s:{f:[330,190,105],d:function(q,t,p){q.contorno('rack0',BLU,fra(p,0,.2));q.scansione('rack0',BLU,t,1-fra(p,.6,.75));q.led('rack0',BLU,t,1,14);cartelle(q,326,92,fra(p,.15,.75),t);q.targa(384,196,'Permessi applicati',VERDE,fra(p,.6,.72))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'samba',{v:'lista',n:fra(p,.62,.78)},t,1)}},
-  b:[['c',[1040,175],'s',RACK,BLU,0,.2,4],['s',RACK,'c',SCHERMO,VERDE,.45,.18,3]]},
- {t:'Giulia trova le sue cartelle aperte. La contabilità resta chiusa.',d:5,x:55,m:['s','c',.65],
-  s:{f:[500,262,105],d:function(q,t,p){q.flusso('-1>11',VERDE,t,{n:8,v:250});q.led('rack0',VERDE,t,.8,6);q.schermo('desk1',VERDE,t,.7);q.contorno('desk1',VERDE,fra(p,.05,.25));cartelle(q,522,194,fra(p,.15,.65),t);q.targa(562,190,'Riservata',ROSA,fra(p,.55,.68))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'samba',{v:'coll',n:fra(p,.42,.58)},t,1)}},
-  b:[['s',[522,232],'c',SCHERMO,VERDE,.24,.2,3]]}]},
-indirizzi:{n:'Un server si ferma',x:'HomeLab Address Manager raccoglie tutti i servizi in una pagina e mostra quali rispondono e quali no.',v:['/address-manager/','Apri la demo di Address Manager'],p:[
- {t:'Un server si guasta e Address Manager lo segnala subito.',d:4.6,x:50,m:['s','c',.52],
-  s:{f:[468,178,82],d:function(q,t,p){spie(q,['node0','node2'],VERDE,t,.8,5);q.buio('node1',fra(p,.08,.3),t);q.led('node1',ROSSO,t,1,18);if(p>.08){q.scintille(472,176,t-.4,AMBRA,{ogni:1.05,n:30});q.fumo(467,150,t-.4,1)}q.targa(486,150,'Nodo 2 fermo',ROSSO,fra(p,.25,.38))}},
-  c:{f:EDI,d:function(q,t,p){var g=p>.5?0:1;schermata(q,'indirizzi',{s:[1,1,g,g,1,1]},t,fra(p,0,.08));if(!g)q.schermo('workstation0',ROSSO,t,.2)}},
-  b:[['s',[468,178],'c',SCHERMO,ROSSO,.3,.2,3]]},
- {t:'I servizi che ospitava ripartono sugli altri due.',d:5.2,x:56,m:['s','c',.66],
-  s:{f:[466,172,90],d:function(q,t,p){q.buio('node1',1,t);q.led('node1',ROSSO,t,.6,4);q.fumo(467,150,t+4,.6);q.volo([466,178],[434,186],BLU,fra(p,.03,.55),4,7,62);q.volo([466,178],[501,168],AMBRA,fra(p,.12,.68),4,7,66);q.contorno('node0',BLU,fra(p,.2,.45));q.contorno('node2',AMBRA,fra(p,.3,.55));q.led('node0',BLU,t,1,16);q.led('node2',AMBRA,t,1,16);q.anello(424,134,8,fra(p,.2,.58),p>.58?VERDE:BLU);q.anello(512,116,8,fra(p,.3,.7),p>.7?VERDE:AMBRA);q.targa(516,138,'Servizi ripartiti',VERDE,fra(p,.72,.82))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'indirizzi',{s:[1,1,p>.76?1:p>.12?.5:0,p>.88?1:p>.12?.5:0,1,1]},t,1)}},
-  b:[['s',[434,186],'c',SCHERMO,VERDE,.58,.18,2],['s',[505,168],'c',SCHERMO,VERDE,.7,.18,2]]},
- {t:'Dalla stessa pagina il servizio si riapre con un clic.',d:5,x:46,m:['c','s',.5],
-  s:{f:[430,245,115],d:function(q,t,p){q.buio('node1',1,t);spie(q,['node0','node2'],VERDE,t,1,7);var k=fra(p,.5,.6);q.flusso('-2>5',VERDE,t,{n:8,v:250,e:k});q.contorno('node0',VERDE,k);q.contorno('desk0',VERDE,fra(p,.6,.75));if(p>.66)q.doc(424,218,1.1,VERDE,1,{ok:p>.76});q.targa(446,262,'Di nuovo al lavoro',VERDE,fra(p,.7,.82))}},
-  c:{f:EDI,d:function(q,t,p){var k=fra(p,.05,.3);schermata(q,'indirizzi',{s:[1,1,1,1,1,1],c:p>.28?2:-1,p:[430-190*k,240-82*k,p>.34&&p<.5?(p-.34)/.16:0]},t,1)}},
-  b:[['c',[975,120],'s',[434,186],BLU,.36,.2,3]]}]},
-viaggio:{n:'Nasce un viaggio',x:'BusItinera unisce ufficio, sede remota e autisti. Il viaggio si inserisce una volta sola.',v:['#progetti','Guarda BusItinera nei progetti'],p:[
- {t:'Dalla sede remota si registra un viaggio, attraverso la VPN.',d:5,x:58,m:['s','c',.75],
-  s:{f:[900,262,165],d:function(q,t,p){q.schermo('desk2',BLU,t,1);q.contorno('desk2',BLU,fra(p,0,.2));q.flusso(-7,BLU,t,{n:3});q.tunnel(8,t,fra(p,.12,.35));q.flusso(-8,BLU,t,{n:7,v:260,e:fra(p,.2,.35)});q.lucchetto(745,258,1.6,'#f6eff3');q.targa(772,266,'VPN cifrata',BLU,fra(p,.3,.45))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'bus',{k:0,o:0},t,fra(p,0,.08))}},
-  b:[['s',[1054,190],'c',SCHERMO,BLU,.74,.24,4]]},
- {t:'Compare nel calendario di BusItinera e il server in ufficio lo salva.',d:5,x:45,m:['c','s',.62],
-  s:{f:[330,190,105],d:function(q,t,p){var k=fra(p,.5,.65);q.contorno('rack0',BLU,k);q.scansione('rack0',BLU,t,k*(1-fra(p,.8,.92)));q.led('rack0',k>.5?BLU:VERDE,t,1,k>.5?14:5);q.anello(392,128,10,fra(p,.52,.82),p>.82?VERDE:BLU);q.targa(384,196,'Viaggio salvato',VERDE,fra(p,.8,.9))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'bus',{k:fra(p,.08,.28),o:fra(p,.84,.92)},t,1)}},
-  b:[['c',[1030,145],'s',RACK,BLU,.32,.2,4],['s',RACK,'c',SCHERMO,VERDE,.68,.18,2]]},
- {t:'L’autista lo riceve sul telefono e il mezzo parte.',d:5.6,x:36,m:'c',
-  s:{f:[330,190,115],d:function(q,t,p){q.contorno('rack0',VERDE,1,{a:.7});q.led('rack0',VERDE,t,1,6);q.flusso(1,VERDE,t,{n:3});q.targa(384,196,'Dati al sicuro',VERDE,fra(p,.3,.42))}},
-  c:{f:[945,292,96],d:function(q,t,p){var i,v,s=Math.sin(t*46)*(t<.9?1.4:0);q.radio(1040,226,t,BLU);q.contorno('phone0',BLU,fra(p,0,.12),{dx:s});avviso(q,t,fra(p,.06,.16));q.contorno('bus0',VERDE,fra(p,.3,.45));q.percorso([[936,322],[968,344],[1000,366],[1030,392]],t,fra(p,.4,.75),ROSSO);if(p>.5)for(i=0;i<3;i++){v=(t*.7+i/3)%1;q.contorno('bus0',VERDE,1,{dx:52*v*v,dy:22*v*v,a:(1-v)*.55})}q.targa(1062,256,'Viaggio assegnato',BLU,fra(p,.1,.2))}},
-  b:[['s',RACK,'c',[1040,280],BLU,0,.16,3]]}]},
-attacco:{n:'Un attacco da Internet',x:'Le regole di sicurezza si scrivono in codice: restano documentate e il firewall le applica subito.',p:[
- {t:'Da Internet arrivano tentativi di accesso, e il registro li annota.',d:4.8,x:54,m:['s','c',.55],
-  s:{f:[200,240,100],d:function(q,t,p){q.scudo(208,262,78,t,q.attacco(208,262,78,t,6,1.7),fra(p,0,.2));q.led('firewall0',AMBRA,t,.9);q.targa(250,206,'Origine sconosciuta',ROSSO,fra(p,.2,.35))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'codice',{f:'registro.log',r:reg(Math.min(7,Math.floor(Math.max(0,p-.28)*11))),x:p>.35},t,fra(p,0,.08))}},
-  b:[['s',[208,262],'c',SCHERMO,ROSSO,.12,.2,3],['s',[208,262],'c',SCHERMO,ROSSO,.5,.2,3]]},
- {t:'Una nuova regola, scritta in codice, blocca l’origine.',d:5,x:42,m:'c',
-  s:{f:[205,248,95],d:function(q,t,p){q.scudo(208,262,78,t+4.8,q.attacco(208,262,78,t+4.8,6,1.7),1);q.led('firewall0',AMBRA,t,1,14);q.targa(250,206,'Regola in arrivo',BLU,fra(p,.88,.96))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'codice',{f:'regole.yml',r:REGOLA,n:NB+(NR-NB)*Math.min(1,Math.max(0,(p-.12)/.55))},t,1)}},
-  b:[['c',[960,150],'s',[208,270],BLU,.74,.22,5]]},
- {t:'Il firewall la applica: gli attacchi restano fuori, l’ufficio lavora.',d:5.4,x:58,m:['s','c',.72],
-  s:{f:[285,262,140],d:function(q,t,p){q.contorno('firewall0',VERDE,fra(p,0,.12));q.scudo(208,262,78,t,q.attacco(208,262,78,t+9.8,9,1.3),1);q.led('firewall0',VERDE,t,1,8);q.onda(208,292,t,VERDE,{una:1,r:110});var k=fra(p,.2,.35);q.flusso(0,VERDE,t,{n:3,e:k});q.flusso(1,VERDE,t,{n:3,e:k});q.flusso(5,VERDE,t,{n:3,e:k});q.flusso(8,VERDE,t,{n:7,e:k});q.contorno('desk0',VERDE,fra(p,.3,.45),{a:.8});q.targa(250,206,'Accesso negato',ROSSO,fra(p,.2,.32))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'codice',{f:'regole.yml',r:REGOLA,e:p>.7?'✓ 0 accessi riusciti':p>.3?'✓ applicata al firewall':0},t,1)}},
-  b:[['s',[208,270],'c',SCHERMO,VERDE,.1,.2,3]]}]},
-ospiti:{n:'Un ospite in rete',x:'La configurazione della rete è un file: si cambia una riga e lo switch si adegua.',p:[
- {t:'Un ospite si collega alla rete dell’ufficio.',d:4,x:55,m:'s',
-  s:{f:[400,275,100],d:function(q,t,p){q.radio(424,250,t,AMBRA);q.schermo('desk0',AMBRA,t,.5);q.flusso(-5,AMBRA,t,{n:4});q.led('switch0',AMBRA,t,1,8);q.targa(440,262,'Dispositivo ospite',AMBRA,fra(p,.15,.3))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'codice',{f:'ufficio.yml',r:RETE0},t,fra(p,0,.08))}},
-  b:[['s',[270,345],'c',SCHERMO,AMBRA,.6,.25,3]]},
- {t:'Nel codice si aggiunge una rete separata per gli ospiti.',d:5,x:42,m:['c','s',.8],
-  s:{f:[272,342,85],d:function(q,t,p){q.flusso(-5,AMBRA,t,{n:4});q.led('switch0',AMBRA,t,1,8);var k=fra(p,.86,1);if(k>0)q.contorno('switch0',BLU,k)}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'codice',{f:'ufficio.yml',r:p<.1?RETE0:RETE1,n:p<.1?null:N0+(N1-N0)*Math.min(1,(p-.1)/.55)},t,1)}},
-  b:[['c',[960,130],'s',[270,345],BLU,.7,.2,5]]},
- {t:'Lo switch la crea: l’ospite naviga, i dati aziendali restano fuori portata.',d:5.4,x:58,m:['s','c',.75],
-  s:{f:[300,270,130],d:function(q,t,p){q.contorno('switch0',BLU,1-fra(p,.3,.5));var f=q.forma('switch0').led,i;q.c.save();q.c.globalCompositeOperation=q.AD;for(i=0;i<f.length;i++)q.luce(f[i][0],f[i][1],7,i%9<4?BLU:AMBRA,(.45+.4*Math.sin(t*9+i))*fra(p,0,.2));q.c.restore();q.flusso('-0',AMBRA,t,{n:4});q.flusso(8,AMBRA,t,{n:7});q.flusso(-5,AMBRA,t,{n:3});q.contorno('rack0',BLU,fra(p,.05,.3));q.led('rack0',BLU,t,.9,6);var v=q.via(1),w=(t*.8)%1,a=v.a(Math.min(.5,w*.8)),m=v.a(.52);if(w<.63){q.c.save();q.c.globalCompositeOperation=q.AD;q.luce(a[0],a[1],14,AMBRA,.95);q.c.restore()}else q.scintille(m[0],m[1],(w-.63)/.8,ROSSO,{una:1,n:14,vita:.42});q.barriera(m[0],m[1],t,ROSSO);q.lucchetto(326,92,1.5,BLU);if(p<.36)q.targa(318,322,'Rete ospiti creata',BLU,fra(p,.03,.14)*(1-fra(p,.3,.36)));else q.targa(m[0]+14,m[1]-4,'Accesso bloccato',ROSSO,fra(p,.38,.5))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'codice',{f:'ufficio.yml',r:RETE1,e:p>.3?'✓ applicata allo switch':0},t,1)}},
-  b:[['s',[270,345],'c',SCHERMO,VERDE,.1,.2,3]]}]},
-aggiornamento:{n:'Esce una nuova versione',x:'Dal codice ai server, e dai server a ogni cliente, senza fermare chi lavora.',p:[
- {t:'Una nuova versione viene scritta e provata.',d:4.8,x:42,m:'c',
-  s:{f:[440,220,115],d:function(q,t,p){spie(q,['node0','node1','node2'],VERDE,t,1,6);q.flusso('-2>5',VERDE,t,{n:6});q.contorno('desk0',VERDE,fra(p,.1,.3),{a:.6});q.targa(516,138,'Versione in uso',VERDE,fra(p,.15,.3))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'codice',{f:'prove.sh',r:PROVE,n:lung(PROVE)*Math.min(1,Math.max(0,p-.05)/.68),e:p>.78?'✓ pronta per i server':0},t,fra(p,0,.08))}},
-  b:[['c',SCHERMO,'s',[471,178],BLU,.82,.18,4]]},
- {t:'I server la installano uno alla volta e l’ufficio non si ferma.',d:5.6,x:56,m:['s','c',.72],
-  s:{f:[455,215,108],d:function(q,t,p){q.flusso('-2>5',VERDE,t,{n:7});q.flusso(11,VERDE,t,{n:3});['node0','node1','node2'].forEach(function(n,i){var a=.04+i*.2,k=fra(p,a,a+.2),f=q.forma(n);q.contorno(n,k<1?BLU:VERDE,k<1?1:1,{a:k>0?1:.25});if(k>0&&k<1)q.scansione(n,BLU,t*1.6,1);q.led(n,k>0&&k<1?BLU:VERDE,t,1,k>0&&k<1?18:6);if(k>0)q.anello(f.cx-7,f.y0-13,8,k,k<1?BLU:VERDE)});q.contorno('desk0',VERDE,1,{a:.6});q.contorno('desk1',VERDE,1,{a:.6});q.targa(526,150,'Un nodo alla volta',BLU,fra(p,.1,.2))}},
-  c:{f:[1130,285,95],d:function(q,t,p){var k=fra(p,.62,.74);if(k<1){q.contorno('cont1',BLU,1,{dy:-38*(1-k)-6*Math.sin(t*2)*(1-k)})}else{q.contorno('cont1',VERDE,1);q.onda(1148,382,t-4.1,VERDE,{una:1,r:110});q.scintille(1148,346,t-4.1,VERDE,{una:1,n:26,vita:1})}spie(q,['cont0','cont1'],VERDE,t,1,6);q.flusso(3,VERDE,t,{n:3});q.targa(1200,262+38*k,'Nuova versione',BLU,fra(p,.1,.2))}},
-  b:[['s',[471,178],'c',[1148,330],VERDE,.5,.18,4]]},
- {t:'Poi raggiunge ogni cliente, con i dati sempre separati.',d:5.4,x:44,m:'c',
-  s:{f:[440,220,120],d:function(q,t,p){['node0','node1','node2'].forEach(function(n){q.contorno(n,VERDE,1)});spie(q,['node0','node1','node2'],VERDE,t,1,8);q.flusso('-2>5',VERDE,t,{n:6})}},
-  c:{f:[375,235,115],d:function(q,t,p){q.flusso(-4,BLU,t,{n:9,v:280,e:1-fra(p,.7,.85)});['cont2','cont3','cont4','cont5'].forEach(function(n,i){var k=fra(p,.1+i*.13,.25+i*.13),f=q.forma(n);if(k<=0)return;q.contorno(n,k<1?BLU:VERDE,k);if(k<1)q.scansione(n,BLU,t*1.6,1);if(p>.68)q.lucchetto(f.cx,f.cy,1.3*fra(p,.68,.8),'#f6eff3');else q.anello(f.cx+(i<2?-58:58),f.cy,8,k,k<1?BLU:VERDE)});q.targa(466,190,'Dati separati',VERDE,fra(p,.76,.86))}},
-  b:[['s',[471,178],'c',[430,240],BLU,0,.2,5]]}]},
-backup:{n:'Un errore nei dati',x:'Il programma e la copia di sicurezza stanno in posti diversi: quando serve, la seconda rimette a posto il primo.',p:[
- {t:'Un errore danneggia i dati del gestionale.',d:4.4,x:42,m:'c',
-  s:{f:[330,190,115],d:function(q,t,p){q.led('rack0',VERDE,t,1,5);q.contorno('rack0',BLU,fra(p,.7,.95),{a:.6})}},
-  c:{f:[1110,205,120],d:function(q,t,p){schermata(q,'codice',{f:'gestionale',r:GUASTO,n:lung(GUASTO)*Math.min(1,Math.max(0,p-.1)/.35),x:p>.2},t,fra(p,0,.08));q.buio('database0',.35+.25*Math.sin(t*7),t);q.led('database0',ROSSO,t,1,20);q.scintille(1192,268,t,ROSSO,{ogni:1.1,n:24});for(var i=0;i<9;i++){var v=(t*.55+caso(i))%1;q.cubo(1216+(caso(i+4)-.5)*96*(.3+v),262-68*v+30*caso(i),4.5,ROSSO,Math.sin(v*PI)*.9)}q.targa(1190,222,'Dati danneggiati',ROSSO,fra(p,.2,.32))}},
-  b:[['c',[1210,250],'s',RACK,ROSSO,.6,.25,3]]},
- {t:'Il server in ufficio conserva la copia della notte.',d:4.6,x:57,m:['s','c',.75],
-  s:{f:[328,180,100],d:function(q,t,p){q.contorno('rack0',BLU,1);q.scansione('rack0',BLU,t,1-fra(p,.55,.7));q.led('rack0',BLU,t,1,14);if(p>.3)q.doc(326,84+16*(1-fra(p,.3,.5)),1.35,BLU,fra(p,.3,.5));q.anello(392,128,10,fra(p,.08,.52),p>.52?VERDE:BLU);q.targa(384,196,'Copia trovata',VERDE,fra(p,.5,.6))}},
-  c:{f:EDI,d:function(q,t,p){schermata(q,'codice',{f:'backup.sh',r:COPIA,n:lung(COPIA)*(p<.7?.32*Math.min(1,p/.3):.32+.68*Math.min(1,(p-.7)/.22))},t,1)}},
-  b:[['c',SCHERMO,'s',RACK,BLU,.02,.16,2],['s',RACK,'c',SCHERMO,VERDE,.54,.16,3]]},
- {t:'I dati tornano al loro posto, blocco dopo blocco.',d:5.6,x:40,m:'c',
-  s:{f:[330,190,115],d:function(q,t,p){q.contorno('rack0',p>.8?VERDE:BLU,1);q.led('rack0',p>.8?VERDE:BLU,t,1,14);if(p<.75)q.onda(326,240,t,BLU,{r:70})}},
-  c:{f:[1190,245,84],d:function(q,t,p){var i,v,f=q.forma('database0'),c=q.c,ok=p>.8,h=f.y1-(f.y1-f.y0)*fra(p,.12,.8);if(!ok)for(i=0;i<14;i++){v=(p*1.25-.1-i*.055)/.25;if(v<=0||v>=1)continue;v*=v;var x=1216+(caso(i)-.5)*46;q.cubo(x,140+v*88,6.5,BLU,1)}q.led('database0',ok?VERDE:BLU,t,1,ok?6:14);c.save();c.beginPath();c.rect(f.x0-4,h,f.x1-f.x0+8,f.y1-h+4);c.clip();q.contorno('database0',ok?VERDE:BLU,1);c.restore();q.anello(1160,226,11,fra(p,.12,.8),ok?VERDE:BLU);if(ok){q.onda(1216,306,t-4.5,VERDE,{una:1,r:90});q.flusso(2,VERDE,t,{n:3});q.contorno('cont1',VERDE,fra(p,.82,.95))}q.targa(1250,250,ok?'Di nuovo al lavoro':'Ripristino in corso',ok?VERDE:BLU,ok?fra(p,.82,.9):fra(p,.1,.2)*(1-fra(p,.75,.8)))}},
-  b:[['s',RACK,'c',[1216,228],BLU,0,.2,6],['s',RACK,'c',[1216,228],BLU,.22,.2,6],['s',RACK,'c',[1216,228],BLU,.44,.2,6]]}]}
+blackout:{n:'Salta la corrente',v:['/monitor/','Apri la demo del monitor'],p:[
+ {t:'Salta la corrente: luci e postazioni si spengono.',d:4.4,f:[60,25,820,440],m:[UF,SV,.62],
+  v:function(q,t,p){var k=p<.2?0:p<.34?(caso(Math.floor(t*20))>.5?1:.25):1,b=p>.52;if(p<.2){q.flusso('desk0',VERDE,t,{n:3});q.flusso('desk1',VERDE,t,{n:4})}notte(q,k);if(p>.2){q.scintille(D0[0],D0[1],t-.88,AMBRA,{una:1,n:26});q.scintille(D1[0],D1[1],t-1,AMBRA,{una:1,n:22})}spie(q,SRV,VERDE,t,k*.9,6);
+   sch(q,'monitor',{b:b,s:b?(p-.52)*4.4:0,c:1},t,fra(p,0,.08));if(b)q.schermo('workstation0',AMBRA,t,.18);q.targa(D1[0]+14,D1[1]+4,'Corrente assente',ROSSO,fra(p,.36,.5))},
+  b:[[UPS,SCH0,AMBRA,.32,.2,3]]},
+ {t:'L’UPS entra subito in funzione: server e monitor restano accesi.',d:5.4,f:[160,25,810,350],m:[SE,SV,.6],
+  v:function(q,t,p){notte(q,1);q.contorno('ups0',AMBRA,fra(p,0,.14));q.luce(UPS[0],UPS[1],34,AMBRA,.3+.12*Math.sin(t*5));q.onda(AN.ups0.b[0],AN.ups0.b[1],t,AMBRA,{una:1,r:70});q.flusso('ups',AMBRA,t,{n:2,v:60,e:fra(p,.08,.2)});q.flusso('ups2',AMBRA,t,{n:2,v:60,e:fra(p,.12,.24)});q.flusso('n1',AMBRA,t,{n:1,v:50,e:fra(p,.2,.3)});q.flusso('n2',AMBRA,t,{n:1,v:50,e:fra(p,.26,.36)});bordi(q,SRV,VERDE,fra(p,.18,.55),{a:.85});spie(q,SRV,VERDE,t,1,7);
+   sch(q,'monitor',{b:true,s:2+p*7,c:1-.03*p},t);if(p<.48)q.targa(AN.ups0.t[0]+4,AN.ups0.t[1]-2,'UPS a batteria',AMBRA,fra(p,.08,.18)*(1-fra(p,.42,.48)));else q.targa(AN.node1.t[0],AN.node1.t[1]-6,'Sempre accesi',VERDE,fra(p,.5,.6))},
+  b:[[UPS,SCH0,AMBRA,.1,.2,3],[N2,SCH0,VERDE,.55,.2,3]]},
+ {t:'Se la corrente non torna entro 30 secondi, i server si spengono in ordine, da soli.',d:5.2,f:[160,25,810,350],m:[SV,SE,.5],
+  v:function(q,t,p){notte(q,1);q.contorno('ups0',AMBRA,1,{a:.6});q.flusso('ups',AMBRA,t,{n:2,v:60});q.flusso('ups2',AMBRA,t,{n:2,v:60});spie(q,SRV,VERDE,t,1,7);['node2','node1','node0','rack0'].forEach(function(n,i){var k=fra(p,.12+i*.16,.24+i*.16);q.contorno(n,AMBRA,k,{a:.75});numero(q,AN[n].t,i+1,AMBRA,k)});sch(q,'monitor',{b:true,s:9+p*9,c:.97-.03*p},t)},
+  b:[[UPS,SCH0,AMBRA,.02,.2,3]]},
+ {t:'Qui torna dopo 18 secondi: i server non si sono mai fermati.',d:5,f:[60,25,820,440],m:[UF,SV,.55],
+  v:function(q,t,p){var k=1-fra(p,.06,.2),l=fra(p,.2,.35);notte(q,k);q.flusso('ups',VERDE,t,{n:2,v:60});q.flusso('ups2',VERDE,t,{n:2,v:60});q.flusso('desk0',VERDE,t,{n:4,e:l});q.flusso('desk1',VERDE,t,{n:5,e:l});spie(q,SRV,VERDE,t,1,7);q.contorno('ups0',VERDE,1);bordi(q,SRV,VERDE,1);q.contorno('desk0',VERDE,fra(p,.22,.42));q.contorno('desk1',VERDE,fra(p,.28,.48));
+   sch(q,'monitor',{b:p<.3,f:1,s:18,c:.94+.02*p},t);q.contorno('workstation0',VERDE,fra(p,.32,.5),{a:.5});q.targa(D1[0]+14,D1[1]+4,'Corrente tornata',VERDE,fra(p,.25,.38))},
+  b:[[UPS,SCH0,VERDE,.12,.2,4]]}]},
+samba:{n:'Una nuova collega',v:['/samba/','Apri la demo di Samba User Manager'],p:[
+ {t:'Si crea l’accesso di Giulia e si scelgono le cartelle.',d:5.6,f:[160,25,810,400],m:SV,
+  v:function(q,t,p){q.schermo('desk1',AMBRA,t,.5);q.contorno('desk1',AMBRA,fra(p,0,.2),{a:.7});q.lucchetto(D1[0],D1[1]+2,1.3,'#f6eff3');sch(q,'samba',{v:'nuovo',n:Math.min(1,Math.max(0,(p-.1)/.2)),k:[p>.42,p>.54,p>.66],g:p>.8},t,fra(p,0,.06));q.targa(D1[0]+16,D1[1]+36,'Postazione di Giulia',AMBRA,fra(p,.1,.2))},
+  b:[[[740,205],RACK,BLU,.84,.16,3]]},
+ {t:'Il server riceve utente e permessi, cartella per cartella.',d:4.8,f:[150,25,810,350],m:[[120,120,420,340],SV,.72],
+  v:function(q,t,p){q.contorno('rack0',BLU,fra(p,0,.2));q.scansione('rack0',BLU,t,1-fra(p,.6,.75));q.led('rack0',BLU,t,1,14);cartelle(q,216,160,fra(p,.15,.75),t);sch(q,'samba',{v:'lista',n:fra(p,.62,.78)},t);q.targa(AN.rack0.d[0]-4,AN.rack0.d[1]-30,'Permessi applicati',VERDE,fra(p,.6,.72))},
+  b:[[[740,205],RACK,BLU,0,.2,4],[RACK,SCH0,VERDE,.45,.18,3]]},
+ {t:'Giulia trova le sue cartelle aperte. La contabilità resta chiusa.',d:5.2,f:[160,25,810,440],m:[UF,SV,.65],
+  v:function(q,t,p){q.flusso('-rack>desk1',VERDE,t,{n:9,v:250});q.led('rack0',VERDE,t,.8,6);q.schermo('desk1',VERDE,t,.6);q.contorno('desk1',VERDE,fra(p,.05,.25));sch(q,'samba',{v:'coll',n:fra(p,.42,.58)},t);cartelle(q,D1[0]+2,D1[1]-34,fra(p,.15,.65),t);q.targa(D1[0]+36,D1[1]-32,'Riservata',ROSA,fra(p,.55,.68))},
+  b:[[D1,SCH0,VERDE,.24,.2,3]]}]},
+indirizzi:{n:'Un server si ferma',v:['/address-manager/','Apri la demo di Address Manager'],p:[
+ {t:'Un server si guasta e Address Manager lo segnala subito.',d:4.6,f:[290,25,810,340],m:[[290,165,500,320],SV,.52],
+  v:function(q,t,p){var g=p>.5?0:1;spie(q,['node0','node2'],VERDE,t,.8,5);q.buio('node1',fra(p,.08,.3),t);q.led('node1',ROSSO,t,1,18);if(p>.08){q.scintille(N1[0],N1[1]-14,t-.4,AMBRA,{ogni:1.05,n:30});q.fumo(AN.node1.t[0],AN.node1.t[1],t-.4,1)}sch(q,'indirizzi',{s:[1,1,g,g,1,1]},t,fra(p,0,.08));if(!g)q.schermo('workstation0',ROSSO,t,.14);q.targa(AN.node1.b[0],AN.node1.b[1]+14,'Nodo 2 fermo',ROSSO,fra(p,.25,.38))},
+  b:[[N1,SCH0,ROSSO,.3,.2,3]]},
+ {t:'I servizi che ospitava ripartono sugli altri due.',d:5.4,f:[290,25,810,340],m:[[270,140,500,320],SV,.68],
+  v:function(q,t,p){q.buio('node1',1,t);q.led('node1',ROSSO,t,.6,4);q.fumo(AN.node1.t[0],AN.node1.t[1],t+4,.6);q.contorno('node0',BLU,fra(p,.2,.45));q.contorno('node2',AMBRA,fra(p,.3,.55));q.led('node0',BLU,t,1,16);q.led('node2',AMBRA,t,1,16);sch(q,'indirizzi',{s:[1,1,p>.78?1:p>.12?.5:0,p>.9?1:p>.12?.5:0,1,1]},t);
+   q.volo(N1,N0,BLU,fra(p,.03,.55),4,7,70);q.volo(N1,N2,AMBRA,fra(p,.12,.68),4,7,74);q.anello(AN.node0.t[0]-8,AN.node0.t[1]-18,9,fra(p,.2,.58),p>.58?VERDE:BLU);q.anello(AN.node2.t[0]+2,AN.node2.t[1]-18,9,fra(p,.3,.7),p>.7?VERDE:AMBRA);q.targa(AN.node2.b[0]-20,AN.node2.b[1]+14,'Servizi ripartiti',VERDE,fra(p,.72,.82))},
+  b:[[N0,SCH0,VERDE,.6,.18,2],[N2,SCH0,VERDE,.72,.18,2]]},
+ {t:'Dalla stessa pagina il servizio si riapre con un clic.',d:5.2,f:[225,25,810,440],m:[SV,UF,.5],
+  v:function(q,t,p){var k=fra(p,.05,.3),j=fra(p,.5,.6);q.buio('node1',1,t);spie(q,['node0','node2'],VERDE,t,1,7);q.flusso('-cluster>desk0',VERDE,t,{n:8,v:250,e:j});q.contorno('node0',VERDE,j);q.contorno('desk0',VERDE,fra(p,.6,.75));sch(q,'indirizzi',{s:[1,1,1,1,1,1],c:p>.28?2:-1,p:[430-190*k,240-82*k,p>.34&&p<.5?(p-.34)/.16:0]},t);if(p>.66)q.doc(D0[0],D0[1]-2,1.2,VERDE,1,{ok:p>.76});q.targa(AN.desk0.d[0]-6,AN.desk0.d[1]+10,'Di nuovo al lavoro',VERDE,fra(p,.7,.82))},
+  b:[[[555,140],N0,BLU,.36,.2,3]]}]},
+viaggio:{n:'Nasce un viaggio',v:['#progetti','Guarda BusItinera nei progetti'],p:[
+ {t:'Dalla sede remota si registra un viaggio, attraverso la VPN.',d:5.2,f:[450,25,1365,345],m:[[1000,170,1365,340],SV,.72],
+  v:function(q,t,p){q.schermo('desk2',BLU,t,1);q.contorno('desk2',BLU,fra(p,0,.2));q.flusso('-sede1',BLU,t,{n:2,v:70});q.tunnel('vpn',t,fra(p,.12,.35));q.flusso('-vpn',BLU,t,{n:10,v:280,e:fra(p,.2,.35)});q.lucchetto(1052,246,1.7,'#f6eff3');sch(q,'bus',{k:0,o:0},t,fra(p,0,.08));q.targa(1062,252,'VPN cifrata',BLU,fra(p,.3,.45))},
+  b:[[D2,SCH0,BLU,.72,.26,4]]},
+ {t:'Compare nel calendario di BusItinera e il server in ufficio lo salva.',d:5.2,f:[150,25,810,350],m:[SV,SE,.62],
+  v:function(q,t,p){var k=fra(p,.5,.65);q.contorno('rack0',BLU,k);q.scansione('rack0',BLU,t,k*(1-fra(p,.8,.92)));q.led('rack0',k>.5?BLU:VERDE,t,1,k>.5?14:5);sch(q,'bus',{k:fra(p,.08,.28),o:fra(p,.84,.92)},t);if(p>.5)q.anello(AN.rack0.t[0],AN.rack0.t[1]-44,11,fra(p,.52,.82),p>.82?VERDE:BLU);q.targa(AN.rack0.d[0]-4,AN.rack0.d[1]-30,'Viaggio salvato',VERDE,fra(p,.8,.9))},
+  b:[[[690,140],RACK,BLU,.32,.2,4],[RACK,SCH0,VERDE,.68,.18,2]]},
+ {t:'L’autista lo riceve sul telefono e il mezzo parte.',d:5.8,f:[440,25,1070,385],m:[610,215,1000,390],
+  v:function(q,t,p){var i,v,s=Math.sin(t*46)*(t<.9?1.4:0);sch(q,'bus',{k:1,o:1-fra(p,.1,.2)},t);q.flusso('tel',VERDE,t,{n:3,v:120});q.radio(AN.phone0.t[0],AN.phone0.t[1]-2,t,BLU);q.contorno('phone0',BLU,fra(p,0,.12),{dx:s});avviso(q,fra(p,.06,.16));q.contorno('bus0',VERDE,fra(p,.3,.45));q.percorso([[782,346],[835,350],[905,342],[1000,332]],t,fra(p,.4,.75),ROSSO);if(p>.5)for(i=0;i<3;i++){v=(t*.7+i/3)%1;q.contorno('bus0',VERDE,1,{dx:56*v*v,dy:-7*v*v,a:(1-v)*.5})}q.targa(TEL[0]+20,TEL[1]-20,'Viaggio assegnato',BLU,fra(p,.1,.2))},
+  b:[[SCH0,TEL,BLU,0,.16,3]]}]},
+attacco:{n:'Un attacco da Internet',p:[
+ {t:'Da Internet arrivano tentativi di accesso, e il registro li annota.',d:4.8,f:[10,25,810,370],m:[[0,195,280,370],SV,.55],
+  v:function(q,t,p){sch(q,'codice',{f:'registro.log',r:reg(Math.min(7,Math.floor(Math.max(0,p-.28)*11))),x:p>.35},t,fra(p,0,.08));q.scudo(FW[0],FW[1],66,t,q.attacco(FW[0],FW[1],66,t,6,1.7),fra(p,0,.2));q.led('firewall0',AMBRA,t,.9);q.targa(FW[0]+30,FW[1]-54,'Origine sconosciuta',ROSSO,fra(p,.2,.35))},
+  b:[[FW,SCH0,ROSSO,.12,.22,3],[FW,SCH0,ROSSO,.5,.22,3]]},
+ {t:'Una nuova regola, scritta in codice, blocca l’origine.',d:5,f:[10,25,810,370],m:SV,
+  v:function(q,t,p){sch(q,'codice',{f:'regole.yml',r:REGOLA,n:NB+(NR-NB)*Math.min(1,Math.max(0,(p-.12)/.55))},t);q.scudo(FW[0],FW[1],66,t+4.8,q.attacco(FW[0],FW[1],66,t+4.8,6,1.7),1);q.led('firewall0',AMBRA,t,1,14);q.targa(FW[0]+30,FW[1]-54,'Regola in arrivo',BLU,fra(p,.88,.96))},
+  b:[[[600,150],FW,BLU,.72,.24,5]]},
+ {t:'Il firewall la applica: gli attacchi restano fuori, l’ufficio lavora.',d:5.6,f:[10,25,820,475],m:[[0,195,480,470],SV,.72],
+  v:function(q,t,p){var k=fra(p,.2,.35);sch(q,'codice',{f:'regole.yml',r:REGOLA,e:p>.7?'✓ 0 accessi riusciti':p>.3?'✓ applicata al firewall':0},t);q.flusso('fw',VERDE,t,{n:3,e:k});q.flusso('rack',VERDE,t,{n:3,e:k});q.flusso('desk0',VERDE,t,{n:4,e:k});q.flusso('desk1',VERDE,t,{n:5,e:k});q.contorno('desk0',VERDE,fra(p,.3,.45),{a:.8});q.contorno('desk1',VERDE,fra(p,.34,.49),{a:.8});q.contorno('firewall0',VERDE,fra(p,0,.12));q.scudo(FW[0],FW[1],66,t,q.attacco(FW[0],FW[1],66,t+9.8,9,1.3),1);q.led('firewall0',VERDE,t,1,8);q.onda(FW[0],FW[1]+30,t,VERDE,{una:1,r:110});q.targa(FW[0]+30,FW[1]-54,'Accesso negato',ROSSO,fra(p,.2,.32))},
+  b:[[FW,SCH0,VERDE,.1,.2,3]]}]},
+ospiti:{n:'Un ospite in rete',p:[
+ {t:'Un ospite si collega alla rete dell’ufficio.',d:4.2,f:[60,25,820,470],m:[70,290,420,465],
+  v:function(q,t,p){sch(q,'codice',{f:'ufficio.yml',r:RETE0},t,fra(p,0,.08));q.radio(D0[0],D0[1]-14,t,AMBRA);q.schermo('desk0',AMBRA,t,.5);q.contorno('desk0',AMBRA,fra(p,.05,.25),{a:.7});q.flusso('-desk0',AMBRA,t,{n:5});q.led('switch0',AMBRA,t,1,8);q.targa(AN.desk0.d[0]-6,AN.desk0.d[1]+10,'Dispositivo ospite',AMBRA,fra(p,.15,.3))},
+  b:[[SWI,SCH0,AMBRA,.6,.26,3]]},
+ {t:'Nel codice si aggiunge una rete separata per gli ospiti.',d:5,f:[60,25,820,470],m:SV,
+  v:function(q,t,p){sch(q,'codice',{f:'ufficio.yml',r:p<.1?RETE0:RETE1,n:p<.1?null:Z0+(Z1-Z0)*Math.min(1,(p-.1)/.55)},t);q.flusso('-desk0',AMBRA,t,{n:5});q.led('switch0',AMBRA,t,1,8);var k=fra(p,.86,1);if(k>0)q.contorno('switch0',BLU,k)},
+  b:[[[600,140],SWI,BLU,.7,.22,5]]},
+ {t:'Lo switch la crea: l’ospite naviga, i dati aziendali restano fuori portata.',d:5.6,f:[60,25,820,470],m:[[60,195,400,460],SV,.75],
+  v:function(q,t,p){sch(q,'codice',{f:'ufficio.yml',r:RETE1,e:p>.3?'✓ applicata allo switch':0},t);q.contorno('switch0',BLU,1-fra(p,.3,.5));var f=q.forma('switch0').led,i;q.c.save();q.c.globalCompositeOperation=q.AD;for(i=0;i<f.length;i++)q.luce(f[i][0],f[i][1],8,i%9<4?BLU:AMBRA,(.45+.4*Math.sin(t*9+i))*fra(p,0,.2));q.c.restore();q.flusso('-fw',AMBRA,t,{n:4});q.flusso('-desk0',AMBRA,t,{n:4});q.contorno('rack0',BLU,fra(p,.05,.3));q.led('rack0',BLU,t,.9,6);
+   var v=q.via('rack'),w=(t*.8)%1,a=v.a(Math.min(.62,w)),m=v.a(.64);if(w<.63){q.c.save();q.c.globalCompositeOperation=q.AD;q.luce(a[0],a[1],16,AMBRA,.95);q.c.restore()}else q.scintille(m[0],m[1],(w-.63)/.8,ROSSO,{una:1,n:14,vita:.42});q.barriera(m[0],m[1],t,ROSSO);q.lucchetto(AN.rack0.t[0],AN.rack0.t[1]-40,1.6,BLU);if(p<.36)q.targa(AN.switch0.t[0]+30,AN.switch0.t[1]-10,'Rete ospiti creata',BLU,fra(p,.03,.14)*(1-fra(p,.3,.36)));else q.targa(m[0]+14,m[1]-4,'Accesso bloccato',ROSSO,fra(p,.38,.5))},
+  b:[[SWI,SCH0,VERDE,.1,.2,3]]}]},
+aggiornamento:{n:'Esce una nuova versione',p:[
+ {t:'Una nuova versione viene scritta e provata.',d:4.8,f:[290,25,920,350],m:SV,
+  v:function(q,t,p){spie(q,NODI,VERDE,t,1,6);q.flusso('app',VERDE,t,{n:5});q.contorno('cont0',VERDE,fra(p,.1,.3),{a:.7});q.contorno('cont1',VERDE,fra(p,.14,.34),{a:.7});sch(q,'codice',{f:'prove.sh',r:PROVE,n:lung(PROVE)*Math.min(1,Math.max(0,p-.05)/.68),e:p>.78?'✓ pronta per i server':0},t,fra(p,0,.08));q.targa(CON[0]+8,CON[1]-34,'Versione in uso',VERDE,fra(p,.15,.3))},
+  b:[[SCH0,N1,BLU,.8,.18,4]]},
+ {t:'I server la installano uno alla volta e l’ufficio non si ferma.',d:5.8,f:[230,25,920,430],m:[[240,150,560,430],[760,70,1010,250],.72],
+  v:function(q,t,p){var k=fra(p,.68,.78);q.flusso('desk0',VERDE,t,{n:4});q.flusso('desk1',VERDE,t,{n:5});q.contorno('desk0',VERDE,1,{a:.6});q.contorno('desk1',VERDE,1,{a:.6});sch(q,'codice',{f:'prove.sh',r:PROVE,e:'✓ pronta per i server'},t);
+   NODI.forEach(function(n,i){var a=.04+i*.2,k=fra(p,a,a+.2),f=AN[n].t;q.contorno(n,k<1?BLU:VERDE,1,{a:k>0?1:.25});if(k>0&&k<1)q.scansione(n,BLU,t*1.6,1);q.led(n,k>0&&k<1?BLU:VERDE,t,1,k>0&&k<1?18:6);if(k>0)q.anello(f[0],f[1]-20,9,k,k<1?BLU:VERDE)});
+   q.flusso('app',VERDE,t,{n:5,e:fra(p,.6,.68)});if(k<1)q.contorno('cont1',BLU,1,{dy:-34*(1-k)-5*Math.sin(t*2)*(1-k)});else{q.contorno('cont1',VERDE,1);q.onda(AN.cont0.b[0],AN.cont0.b[1],t-4.5,VERDE,{una:1,r:100})}spie(q,['cont0','cont1'],VERDE,t,1,6);
+   if(p<.62)q.targa(AN.node2.b[0]-20,AN.node2.b[1]+16,'Un nodo alla volta',BLU,fra(p,.08,.18)*(1-fra(p,.56,.62)));q.targa(CON[0]+8,CON[1]-64+30*k,'Nuova versione',k<1?BLU:VERDE,fra(p,.4,.5))},
+  b:[[N2,CON,VERDE,.58,.16,4]]},
+ {t:'Poi raggiunge ogni cliente, con i dati sempre separati.',d:5.6,f:[450,25,1330,260],m:[780,40,1290,240],
+  v:function(q,t,p){q.contorno('cont0',VERDE,1);q.contorno('cont1',VERDE,1);sch(q,'codice',{f:'prove.sh',r:PROVE,e:'✓ pronta per i server'},t);q.flusso('clienti',BLU,t,{n:7,v:240,e:1-fra(p,.7,.85)});['cont2','cont3','cont4','cont5'].forEach(function(n,i){var k=fra(p,.1+i*.13,.25+i*.13),f=AN[n].f;if(k<=0)return;q.contorno(n,k<1?BLU:VERDE,k);if(k<1)q.scansione(n,BLU,t*1.6,1);if(p>.68)q.lucchetto(f[0]-4,f[1],1.1*fra(p,.68,.8),'#f6eff3')});q.targa(1222,92,'Dati separati',VERDE,fra(p,.76,.86))},
+  b:[[CON,CLI,BLU,0,.2,5]]}]},
+backup:{n:'Un errore nei dati',p:[
+ {t:'Un errore danneggia i dati del gestionale.',d:4.6,f:[450,25,1040,275],m:[[455,28,800,238],[790,80,1060,240],.4],
+  v:function(q,t,p){sch(q,'codice',{f:'gestionale',r:GUASTO,n:lung(GUASTO)*Math.min(1,Math.max(0,p-.06)/.3),x:p>.2},t,fra(p,0,.08));q.buio('database0',.35+.25*Math.sin(t*7),t);q.led('database0',ROSSO,t,1,20);q.scintille(DB[0]-16,DB[1]-20,t,ROSSO,{ogni:1.1,n:24});for(var i=0;i<9;i++){var v=(t*.55+caso(i))%1;q.cubo(DB[0]+(caso(i+4)-.5)*96*(.3+v),DB[1]-6-68*v+30*caso(i),4.8,ROSSO,Math.sin(v*PI)*.9)}q.targa(DB[0]+22,DB[1]-40,'Dati danneggiati',ROSSO,fra(p,.2,.32))},
+  b:[[DB,SCH0,ROSSO,.05,.2,3]]},
+ {t:'Il server in ufficio conserva la copia della notte.',d:4.8,f:[150,25,1000,350],m:[SE,SV,.75],
+  v:function(q,t,p){q.buio('database0',1,t);q.led('database0',ROSSO,t,.6,5);q.contorno('rack0',BLU,1);q.scansione('rack0',BLU,t,1-fra(p,.55,.7));q.led('rack0',BLU,t,1,14);sch(q,'codice',{f:'backup.sh',r:COPIA,n:lung(COPIA)*(p<.7?.32*Math.min(1,p/.3):.32+.68*Math.min(1,(p-.7)/.22))},t);if(p>.3)q.doc(AN.rack0.t[0],AN.rack0.t[1]-44+14*(1-fra(p,.3,.5)),1.4,BLU,fra(p,.3,.5),{ok:p>.55});q.targa(AN.rack0.d[0]-4,AN.rack0.d[1]-30,'Copia trovata',VERDE,fra(p,.5,.6))},
+  b:[[SCH0,RACK,BLU,.02,.18,2],[RACK,SCH0,VERDE,.54,.16,3]]},
+ {t:'I dati tornano al loro posto, blocco dopo blocco.',d:5.8,f:[150,25,1000,350],m:[790,60,1060,245],
+  v:function(q,t,p){var i,v,f=q.forma('database0'),c=q.c,ok=p>.8,h=f.y1-(f.y1-f.y0)*fra(p,.12,.8);q.contorno('rack0',ok?VERDE:BLU,1);q.led('rack0',ok?VERDE:BLU,t,1,14);sch(q,'codice',{f:'backup.sh',r:COPIA,e:ok?'✓ dati completi':0},t);if(!ok)for(i=0;i<14;i++){v=(p*1.25-.1-i*.055)/.25;if(v<=0||v>=1)continue;v*=v;q.cubo(DB[0]+(caso(i)-.5)*40,50+v*84,6.5,BLU,1)}q.led('database0',ok?VERDE:BLU,t,1,ok?6:14);c.save();c.beginPath();c.rect(f.x0-4,h,f.x1-f.x0+8,f.y1-h+4);c.clip();q.contorno('database0',ok?VERDE:BLU,1);c.restore();q.anello(DB[0]+56,DB[1]+4,11,fra(p,.12,.8),ok?VERDE:BLU);if(ok){q.onda(AN.database0.b[0],AN.database0.b[1],t-4.7,VERDE,{una:1,r:90});q.contorno('cont1',VERDE,fra(p,.82,.95));q.contorno('cont0',VERDE,fra(p,.84,.97))}q.targa(DB[0]+26,DB[1]-44,ok?'Di nuovo al lavoro':'Ripristino in corso',ok?VERDE:BLU,ok?fra(p,.82,.9):fra(p,.1,.2)*(1-fra(p,.75,.8)))},
+  b:[[RACK,DB,BLU,0,.22,6],[RACK,DB,BLU,.22,.22,6],[RACK,DB,BLU,.44,.22,6]]}]}
 };
 var ORDINE=['blackout','samba','indirizzi','viaggio','attacco','ospiti','aggiornamento','backup'],
 DI={ups:'blackout',firewall:'attacco',server:'backup',cluster:'indirizzi','switch':'ospiti',uffici:'samba',sede:'viaggio',editor:'aggiornamento',database:'backup',container:'aggiornamento',app:'viaggio',busitinera:'viaggio',istanze:'aggiornamento'};
 
+// cavi e oggetti da accendere per ogni voce del plastico
+var REL={ups:[['ups','ups2'],['ups0']],firewall:[['fw','vpn'],['firewall0']],server:[['rack','ups'],['rack0']],cluster:[['cluster','n1','n2','app'],NODI],'switch':[['fw','rack','cluster','desk0','desk1'],['switch0']],uffici:[['desk0','desk1'],['desk0','desk1']],sede:[['vpn','sede1'],['firewall1','desk2','switch1']],editor:[['schermo'],['workstation0']],database:[['db'],['database0']],container:[['app','db'],['cont0','cont1']],app:[['tel'],['phone0']],busitinera:[[],['bus0']],istanze:[['clienti'],['cont2','cont3','cont4','cont5','database1']]};
+
 // ---------------------------------------------------------------- la regia
-var scena=document.getElementById('top'),$=function(q){return scena.querySelector(q)},esplora=$('.esplora'),presa=$('.presa'),spiega=document.getElementById('spiega'),
-quadri={s:$('.l-s .quadro'),c:$('.l-c .quadro')},quadro=quadri.s,luci={s:quadri.s.querySelector('.luce'),c:quadri.c.querySelector('.luce')},svgs={s:quadri.s.querySelector('svg'),c:quadri.c.querySelector('svg')},
+var scena=document.getElementById('top'),$=function(q){return scena.querySelector(q)},esplora=$('.esplora'),presa=$('.presa'),mondo=$('.mondo'),svg=$('.vivo'),spiega=document.getElementById('spiega'),
 ora=spiega.querySelector('.ora'),passi=spiega.querySelector('.passi'),chiudi=spiega.querySelector('.chiudi'),occh=spiega.querySelector('.occh'),tit=spiega.querySelector('.tit'),tes=spiega.querySelector('.tes'),dopo=spiega.querySelector('.dopo'),scelte=spiega.querySelector('.scelte'),barraS=$('.barra .scen'),
-fermo=matchMedia('(prefers-reduced-motion: reduce)'),attivo=null,corrente=null,ferma=null,cambio=false,avvio=0,larga=innerWidth,x=80,anim=0,
-tela=document.createElement('canvas'),targhe={};
-tela.className='tela';tela.setAttribute('aria-hidden','true');tela.width=tela.height=0;esplora.insertBefore(tela,$('.spicchio'));
-['s','c'].forEach(function(l){var t=document.createElement('span');t.className='targa';t.setAttribute('aria-hidden','true');esplora.insertBefore(t,$('.spicchio'));targhe[l]=t});
-function metti(v){x=Math.max(0,Math.min(100,v));scena.style.setProperty('--x',x+'%')}
-function vai(v){cancelAnimationFrame(anim);if(fermo.matches){metti(v);return}var da=x,t0=performance.now();
-(function passo(t){var p=Math.min(1,Math.max(0,(t-t0)/900)),e=1-Math.pow(1-p,3);metti(da+(v-da)*e);if(p<1)anim=requestAnimationFrame(passo)})(t0)}
-// a riposo il lato scelto occupa l'80% della scena, l'altro resta sullo sfondo nel 20%
-var vista='s',pezzi={s:[$('.sc-s'),$('.l-s')],c:[$('.sc-c'),$('.l-c')]};
-// [centro x, centro y, larghezza, altezza] di cio' che deve stare nella vista: tutto, solo il plastico principale (telefoni), lo spicchio
-var RIQ={s:[[628,251,1120,372],[370,268,556,350],[396,200]],c:[[770,248,1150,376],[1035,250,556,392],[1000,190]]};
-function piazza(l,fx,fy,z,X){var Q=quadro.offsetWidth,h=Q*808/1400,W=scena.clientWidth,S=presa.offsetHeight,ty=S*.5+(W<800&&!attivo?S*.07:0)-(h*.4505+(fy/808-.5)*h*z);
-var m=[z,X-W/2-(fx/1400-.5)*Q*z,Math.min(ty,h*(z/2-.4505))];if(ripresa&&!fermo.matches)viaggio[l]={da:cam[l],a:m,t:0};else scrivi(l,m)}
-var ripresa=false,cam={s:[1,0,0],c:[1,0,0]},viaggio={};
-function scrivi(l,m){cam[l]=m;pezzi[l].forEach(function(e){e.style.setProperty('--z',m[0]);e.style.setProperty('--tx',m[1]+'px');e.style.setProperty('--ty',m[2]+'px')})}
-function carrello(dt){['s','c'].forEach(function(l){var v=viaggio[l];if(!v)return;v.t=Math.min(1,v.t+dt/1150);var k=v.t<.5?4*v.t*v.t*v.t:1-Math.pow(2-2*v.t,3)/2;scrivi(l,v.da.map(function(a,i){return a+(v.a[i]-a)*k}));if(v.t===1)delete viaggio[l]})}
-function riposa(){var W=scena.clientWidth,S=presa.offsetHeight,v=quadro.offsetWidth/1400,o=vista==='s'?'c':'s',q=RIQ[vista][W<800?1:0],z=Math.min(W*.8/q[2],S*.94/q[3])/v;
-piazza(vista,q[0],q[1],z,vista==='s'?W*.4:W*.6);q=RIQ[o][2];piazza(o,q[0],q[1],z*(W<800?.9:1.05),o==='s'?W*.1:W*.9)}
-function passa(l){if(ferma)ferma();if(l===vista)return;accendi(null);dritta();pannello(null);scena.classList.add('fluido');vista=l;scena.dataset.vista=l;viste.forEach(function(b){b.setAttribute('aria-pressed',b.classList.contains('v-'+l)?'true':'false')});riposa();vai(l==='s'?80:20)}
-var viste=[].slice.call(scena.querySelectorAll('.vista'));
-viste.forEach(function(b){b.addEventListener('click',function(){passa(b.classList.contains('v-s')?'s':'c')})});
-$('.spicchio').addEventListener('click',function(){passa(vista==='s'?'c':'s')});
-function fila(k){var ch=$('.chip[data-k="'+k+'"]');if(ch&&ch.offsetParent){var ba=ch.closest('.barra');if(ba)ba.scrollTo({left:ch.getBoundingClientRect().left-ba.getBoundingClientRect().left+ba.scrollLeft-(ba.clientWidth-ch.offsetWidth)/2,behavior:fermo.matches?'auto':'smooth'})}}
+fermo=matchMedia('(prefers-reduced-motion: reduce)'),attivo=null,corrente=null,ferma=null,avvio=0,larga=innerWidth,tela=document.createElement('canvas'),targhe=[0,1].map(function(){var t=document.createElement('span');t.className='targa';t.setAttribute('aria-hidden','true');return t});
+tela.className='tela';tela.setAttribute('aria-hidden','true');tela.width=tela.height=0;esplora.appendChild(tela);targhe.forEach(function(t){esplora.appendChild(t)});
+// pacchetti che scorrono nei cavi, spie che lampeggiano, zone cliccabili
+(function(){var g=Plastico.el('g','pkg',svg),n=0,l=[[],[],[],[],[]],k;g.setAttribute('stroke-width','2.4');for(k in GEO.c)if(!/^(ups|n\d|schermo)/.test(k))Plastico.linea(g,GEO.c[k],'pk');
+for(k in GEO.f)(GEO.f[k][1].match(/M[^M]+/g)||[]).forEach(function(m){l[Math.floor(caso(n++)*5)].push(m)});
+l.forEach(function(m,i){var c=[VERDE,VERDE,AMBRA,VERDE,BLU][i],a=Plastico.el('g','ac l'+i,svg),s=Plastico.el('g','sp l'+i,svg),d=m.join(''),e=Plastico.linea(a,d,'',c);e.setAttribute('stroke-width','7');e.setAttribute('opacity','.3');Plastico.linea(a,d,'',c).setAttribute('stroke-width','2.4');Plastico.linea(s,d,'','#120c14').setAttribute('stroke-width','3')});
+Plastico.el('g','rif',svg);var z=Plastico.el('g','zone',svg);for(k in REL)REL[k][1].forEach(function(f){var e=Plastico.linea(z,GEO.f[f][0],'zona');e.dataset.k=k})})();
+
+// la telecamera: k pixel per unita' del plastico, x e y dell'angolo in alto a sinistra
+var cam={k:1,x:0,y:0},viaggio=null,W=0,A=0;
+function misure(){W=scena.clientWidth;A=presa.offsetHeight}
+function scrivi(m){cam=m;var Q=mondo.offsetWidth;mondo.style.transform='translate('+(m.x-(W-Q)/2)+'px,'+m.y+'px) scale('+m.k*1400/Q+')'}
+function vista(f){var k=Math.min(W/(f[2]-f[0]),A*.9/(f[3]-f[1])),x,y;x=W/2-(f[0]+f[2])/2*k;y=A*.47-(f[1]+f[3])/2*k;
+if(1400*k>W)x=Math.min(0,Math.max(W-1400*k,x));else x=(W-1400*k)/2;return {k:k,x:x,y:Math.min(0,y)}}
+function riposa(){misure();viaggio=null;scrivi(W<800?vista([150,25,830,440]):{k:mondo.offsetWidth/1400,x:(W-mondo.offsetWidth)/2,y:0})}
+function inquadra(f){var a=vista(f);if(fermo.matches)scrivi(a);else viaggio={da:cam,a:a,t:0}}
+function carrello(dt){var v=viaggio;if(!v)return;v.t=Math.min(1,v.t+dt/1200);var k=v.t<.5?4*v.t*v.t*v.t:1-Math.pow(2-2*v.t,3)/2;scrivi({k:v.da.k+(v.a.k-v.da.k)*k,x:v.da.x+(v.a.x-v.da.x)*k,y:v.da.y+(v.a.y-v.da.y)*k});if(v.t===1)viaggio=null}
+
+function fila(k){var ch=$('.chip[data-k="'+k+'"]');ch=$('.barra .chip[data-k="'+k+'"]')||ch;if(ch&&ch.offsetParent){var ba=ch.closest('.barra');if(ba)ba.scrollTo({left:ch.getBoundingClientRect().left-ba.getBoundingClientRect().left+ba.scrollLeft-(ba.clientWidth-ch.offsetWidth)/2,behavior:fermo.matches?'auto':'smooth'})}}
 function dritta(){scena.style.setProperty('--rx','0deg');scena.style.setProperty('--ry','0deg')}
-function geo(l){return Plastico.G[l==='s'?'rete-miniatura':'codice-miniatura']}
-function strato(l,c){return svgs[l].querySelector('.'+c)||Plastico.el('g',c,svgs[l])}
-function accendi(k){['s','c'].forEach(function(l){strato(l,'rif').textContent=''});if(!k||!D[k])return;
-var l=D[k].l,g=strato(l,'rif'),o=geo(l),r=Plastico.REL[k];g.style.pointerEvents='none';r[0].forEach(function(i){Plastico.linea(g,o.c[i],'ca')});r[1].forEach(function(f){Plastico.linea(g,o.f[f][0],'bo')})}
+function accendi(k){var g=svg.querySelector('.rif');g.textContent='';if(!k||!REL[k])return;REL[k][0].forEach(function(i){Plastico.linea(g,GEO.c[i],'ca')});REL[k][1].forEach(function(f){Plastico.linea(g,GEO.f[f][0],'bo')})}
 function premi(k){scena.querySelectorAll('button[data-k]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false')})}
-function pannello(k){var d=k?D[k]:null,s=k?S[d?DI[k]:k]:null;occh.textContent=s?d?T('Sistemi + Codice')+' · '+T(s.n):T('Sistemi + Codice'):H[0];tit.textContent=d?d.t:s?T(s.n):H[1];tes.textContent=d?d.x:s?T(s.x):H[2];spiega.dataset.aperto=k?'si':'no';chiudi.style.display=k?'block':'none';ora.textContent='';
+function chiave(k){return D[k]?DI[k]:k}
+function pannello(k){var d=k?D[k]:null,s=k?S[chiave(k)]:null,n=k?ORDINE.indexOf(chiave(k)):0;occh.textContent=s?d?T(s.n):T('Scenario')+' '+(n+1)+' '+T('di')+' '+ORDINE.length:H[0];tit.textContent=d?d.t:s?T(s.n):H[1];tes.textContent=d?d.x:s?'':H[2];spiega.dataset.aperto=k?'si':'no';chiudi.style.display=k?'block':'none';ora.textContent='';
 passi.textContent='';if(s)s.p.forEach(function(){passi.appendChild(document.createElement('i'))});
 dopo.textContent='';if(s){if(s.v){var a=document.createElement('a');a.href=s.v[0];a.textContent=T(s.v[1]);if(s.v[0][0]==='/'){a.target='_blank';a.rel='noopener'}dopo.appendChild(a)}
-var b=document.createElement('button');b.type='button';b.textContent=T('Prossimo scenario');b.addEventListener('click',function(e){e.stopPropagation();apri(ORDINE[(ORDINE.indexOf(d?DI[k]:k)+1)%ORDINE.length])});dopo.appendChild(b)}}
+var b=document.createElement('button');b.type='button';b.textContent=T('Prossimo scenario');b.addEventListener('click',function(e){e.stopPropagation();apri(ORDINE[(n+1)%ORDINE.length])});dopo.appendChild(b)}}
 function segna(n){[].forEach.call(passi.children,function(i,k){i.className=k<=n?'on':''})}
 
-// inquadratura di una parte dentro la sua fetta di scena
-var stretta=false;
-function inquadra(l,f,X,w){var v=quadro.offsetWidth/1400,z=Math.max(1,Math.min(stretta?4.6:4,Math.min(presa.offsetHeight*.46,w*.47)/f[2]/v)),Q=quadro.offsetWidth,W=scena.clientWidth;
-// l'immagine deve sempre riempire la sua fetta
-var c=X-(f[0]/1400-.5)*Q*z,mezzo=Q*z/2,l0=X-w/2,l1=X+w/2;if(mezzo*2*.9>w)c=Math.min(l0+mezzo*.96,Math.max(l1-mezzo*.96,c));
-piazza(l,f[0],f[1],z,c+(f[0]/1400-.5)*Q*z);
-var n=quadri[l];n.style.setProperty('--lx',f[0]/14+'%');n.style.setProperty('--ly',f[1]/8.08+'%');n.style.setProperty('--lr',f[2]*Q/1400*.95+'px')}
-function regia(st,lato){var W=scena.clientWidth,q;if(stretta){q=lato==='s'?100:0;inquadra('s',st.s.f,W/2,W);inquadra('c',st.c.f,W/2,W)}else{q=st.x;inquadra('s',st.s.f,W*q/200,W*q/100);inquadra('c',st.c.f,W*(q+100)/200,W*(100-q)/100)}vai(q)}
-
 function recita(sc,fine){
-var P=S[sc].p,c=tela.getContext('2d'),qs=Plastico.Quadro(c,geo('s'),false),qc=Plastico.Quadro(c,geo('c'),true),i=-1,t0=0,prima=0,vivo=true,id=0,to=0,lenti=0,lato='',
-W=scena.clientWidth,A=presa.offsetHeight+50,R=Math.min(2,devicePixelRatio||1);
-stretta=W<900;tela.style.width=W+'px';tela.style.height=A+'px';misura();
-function misura(){tela.width=Math.round(W*R);tela.height=Math.round(A*R)}
-function cambiaLato(p){var m=P[i].m,l=typeof m==='string'?m:p<m[2]?m[0]:m[1];if(l!==lato){lato=l;if(stretta)regia(P[i],l)}}
-function entra(n){i=n;lato='';targhe.s.style.opacity=targhe.c.style.opacity=0;segna(n);ora.textContent=T(P[n].t);if(!stretta)regia(P[n]);cambiaLato(0)}
-function posto(l,o){var r=quadri[l].getBoundingClientRect();return {x:r.left-o.left,y:r.top-o.top,k:r.width/1400}}
-function targa(l,g,m,X0,X1,e){var n=targhe[l];if(!g){n.style.opacity=0;return}var s=T(g[2]);if(n.textContent!==s)n.textContent=s;var X=m.x+g[0]*m.k,Y=m.y+g[1]*m.k,w=n.offsetWidth+30,sx=X+w>X1-6;if(sx&&X-w<X0+6)sx=X1-X<X-X0;
-var fuori=sx?X-w<X0-4:X+w>X1+4;n.style.left=X+'px';n.style.top=Math.max(62,Y)+'px';n.style.borderColor=g[3];n.style.setProperty('--c',g[3]);n.classList.toggle('sx',sx);n.style.opacity=X<X0||X>X1||fuori&&!stretta?0:g[4]*e}
-// un segnale che attraversa il confine
-function ponte(b,p,ms,mc,cf){var u=(p-b[5])/b[6];if(u<=0||u>=1.35)return;var M={s:ms,c:mc},nas={s:cf<W*.12,c:cf>W*.88};
-function pu(l,q){return nas[l]?[l==='s'?-30:W+30,A*.42]:[M[l].x+q[0]*M[l].k,M[l].y+q[1]*M[l].k]}
-var a=pu(b[0],b[1]),z=pu(b[2],b[3]),h=Math.min(A*.3,40+Math.abs(z[0]-a[0])*.16),q=[],k,n=b[7]||3,col=b[4],g;for(k=0;k<=30;k++){var s=k/30;q.push([a[0]+(z[0]-a[0])*s,Math.max(16,a[1]+(z[1]-a[1])*s-Math.sin(s*PI)*h)])}
+var P=S[sc].p,c=tela.getContext('2d'),q=Plastico.Quadro(c,GEO,false),i=-1,t0=0,prima=0,vivo=true,id=0,to=0,lenti=0,parte=-1,stretta,R=Math.min(2,devicePixelRatio||1),V;
+misure();stretta=W<900;V=A+50;tela.style.width=W+'px';tela.style.height=V+'px';misura();
+function misura(){tela.width=Math.round(W*R);tela.height=Math.round(V*R)}
+function doppio(m){return typeof m[0]!=='number'}
+function cambia(p){if(!stretta)return;var m=P[i].m,n=doppio(m)&&p>=m[2]?1:0;if(n!==parte){parte=n;inquadra(doppio(m)?m[n]:m)}}
+function entra(n){i=n;parte=-1;targhe.forEach(function(t){t.style.opacity=0});segna(n);ora.textContent=T(P[n].t);if(!stretta&&(!n||String(P[n].f)!==String(P[n-1].f)))inquadra(P[n].f);cambia(0)}
+function targa(n,g,e){if(!g){n.style.opacity=0;return}var s=T(g[2]);if(n.textContent!==s)n.textContent=s;var X=cam.x+g[0]*cam.k,Y=cam.y+g[1]*cam.k,w=n.offsetWidth+30,sx=X+w>W-6;
+n.style.left=X+'px';n.style.top=Math.max(62,Y)+'px';n.style.borderColor=g[3];n.style.setProperty('--c',g[3]);n.classList.toggle('sx',sx);n.style.opacity=X<0||X>W||Y>A?0:g[4]*e}
+// un segnale che va da un punto all'altro del plastico
+function ponte(b,p){var u=(p-b[3])/b[4];if(u<=0||u>=1.35)return;var a=b[0],z=b[1],col=b[2],n=b[5]||3,h=Math.min(95,26+Math.abs(z[0]-a[0])*.18),q=[],k,g,s,y,f=1.35/Math.max(.8,cam.k),su=-cam.y/cam.k+14;
+for(k=0;k<=30;k++){s=k/30;q.push([a[0]+(z[0]-a[0])*s,Math.max(su,a[1]+(z[1]-a[1])*s-Math.sin(s*PI)*h)])}
 var v=new Via(q),e=Math.min(1,u*6)*Math.min(1,(1.35-u)/.3);c.save();c.lineCap=c.lineJoin='round';
-function filo(w,cl){c.strokeStyle=cl;c.lineWidth=w;c.beginPath();for(k=0;k<=30;k++){var a=v.a(Math.min(1,u*1.25)*k/30);c[k?'lineTo':'moveTo'](a[0],a[1])}c.stroke()}
-filo(7,rgba('#0c080e',.4*e));filo(5,rgba(col,.35*e));filo(1.8,rgba(col,.95*e));
-for(var j=0;j<n;j++){var w=mor(u*1.15-j*.09);if(w<=0||w>=1)continue;g=v.a(w);for(k=1;k<9;k++){var y=v.a(Math.max(0,w-k*.012));c.fillStyle=rgba(col,.5*(1-k/9));c.beginPath();c.arc(y[0],y[1],6*(1-k/12),0,7);c.fill()}
-var gr=c.createRadialGradient(g[0],g[1],0,g[0],g[1],20);gr.addColorStop(0,rgba(col,.85));gr.addColorStop(1,rgba(col,0));c.fillStyle=gr;c.beginPath();c.arc(g[0],g[1],20,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(g[0],g[1],4,0,7);c.fill()}
-// il confine si accende dove passa il segnale, e l'arrivo fa un'onda
-if(cf>8&&cf<W-8){for(k=0;k<30;k++)if((q[k][0]-cf)*(q[k+1][0]-cf)<=0){var yy=q[k][1],f=Math.max(0,1-Math.abs(u*1.15-k/30)*4);gr=c.createLinearGradient(0,yy-90,0,yy+90);gr.addColorStop(0,rgba(col,0));gr.addColorStop(.5,rgba(col,f));gr.addColorStop(1,rgba(col,0));c.fillStyle=gr;c.fillRect(cf-2.5,yy-90,5,180);break}}
-if(u>.85){var o=(u-.85)/.5;c.strokeStyle=rgba(col,1-o);c.lineWidth=2.5;c.beginPath();c.ellipse(z[0],z[1],46*o,30*o,0,0,7);c.stroke()}c.restore()}
-function disegna(t,p,e){var st=P[i],o=esplora.getBoundingClientRect(),ms=posto('s',o),mc=posto('c',o),cf=W*x/100;
-c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,tela.width,tela.height);
-[['s',qs,ms,0,cf],['c',qc,mc,cf,W]].forEach(function(a){var q=a[1],m=a[2];if(a[4]-a[3]<2){targa(a[0],null);return}c.save();c.setTransform(R,0,0,R,0,0);c.beginPath();c.rect(a[3],0,a[4]-a[3],A);c.clip();c.setTransform(R*m.k,0,0,R*m.k,R*m.x,R*m.y);q.z=R*m.k;q.tg=null;st[a[0]].d(q,t,p);c.restore();targa(a[0],q.tg,m,a[3],a[4],e)});
-c.setTransform(R,0,0,R,0,0);if(st.b)st.b.forEach(function(b){ponte(b,p,ms,mc,cf)})}
-function via(){if(!vivo)return;vivo=false;cancelAnimationFrame(id);clearTimeout(to);tela.width=tela.height=0;targhe.s.style.opacity=targhe.c.style.opacity=0;fine()}
+function filo(w,cl){c.strokeStyle=cl;c.lineWidth=w*f;c.beginPath();for(k=0;k<=30;k++){var a=v.a(Math.min(1,u*1.25)*k/30);c[k?'lineTo':'moveTo'](a[0],a[1])}c.stroke()}
+filo(6,rgba('#0c080e',.45*e));filo(4,rgba(col,.35*e));filo(1.6,rgba(col,.95*e));
+for(var j=0;j<n;j++){var w=mor(u*1.15-j*.09);if(w<=0||w>=1)continue;g=v.a(w);for(k=1;k<9;k++){y=v.a(Math.max(0,w-k*.012));c.fillStyle=rgba(col,.5*(1-k/9));c.beginPath();c.arc(y[0],y[1],4.6*f*(1-k/12),0,7);c.fill()}
+q=c.createRadialGradient(g[0],g[1],0,g[0],g[1],15*f);q.addColorStop(0,rgba(col,.85));q.addColorStop(1,rgba(col,0));c.fillStyle=q;c.beginPath();c.arc(g[0],g[1],15*f,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(g[0],g[1],3*f,0,7);c.fill()}
+if(u>.85){var o=(u-.85)/.5;c.strokeStyle=rgba(col,1-o);c.lineWidth=2*f;c.beginPath();c.ellipse(z[0],z[1],34*o,22*o,0,0,7);c.stroke()}c.restore()}
+function disegna(t,p,e){var m=cam;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,tela.width,tela.height);c.setTransform(R*m.k,0,0,R*m.k,R*m.x,R*m.y);q.z=R*m.k;q.tg=[];P[i].v(q,t,p);(P[i].b||[]).forEach(function(b){ponte(b,p)});targhe.forEach(function(n,k){targa(n,q.tg[k],e)})}
+function via(){if(!vivo)return;vivo=false;cancelAnimationFrame(id);clearTimeout(to);tela.width=tela.height=0;targhe.forEach(function(t){t.style.opacity=0});fine()}
 // movimento ridotto: un'immagine ferma per passo
-if(fermo.matches){(function avanti(n,meta){if(!vivo)return;if(n>=P.length){via();return}var due=stretta&&typeof P[n].m!=='string';if(!meta)entra(n);else cambiaLato(1);var p=due&&!meta?P[n].m[2]-.02:.92;disegna(P[n].d*p,p,1);to=setTimeout(function(){avanti(due&&!meta?n:n+1,due&&!meta)},due?P[n].d*600+500:P[n].d*1000+900)})(0,false);return via}
+if(fermo.matches){(function avanti(n,meta){if(!vivo)return;if(n>=P.length){via();return}var m=P[n].m,due=stretta&&doppio(m);if(!meta)entra(n);else cambia(1);var p=due&&!meta?m[2]-.02:.92;disegna(P[n].d*p,p,1);to=setTimeout(function(){avanti(due&&!meta?n:n+1,due&&!meta)},due?P[n].d*600+500:P[n].d*1000+900)})(0,false);return via}
 function giro(o){if(!vivo)return;id=requestAnimationFrame(giro);if(!prima){prima=t0=o;entra(0)}carrello(Math.min(60,o-prima));
 if(o-prima>400)t0+=o-prima-16;else if(R>1){lenti=o-prima>32?lenti+1:Math.max(0,lenti-1);if(lenti>14){R=1;misura()}} // dispositivo lento: meno pixel da disegnare
-prima=o;var t=(o-t0)/1000,d=P[i].d;if(t>d){if(i+1>=P.length){via();return}t0=o;t=0;entra(i+1)}cambiaLato(t/P[i].d);
+prima=o;var t=(o-t0)/1000,d=P[i].d;if(t>d){if(i+1>=P.length){via();return}t0=o;t=0;entra(i+1)}cambia(t/P[i].d);
+
 tela.style.opacity=i?1:Math.min(1,t/.4);disegna(t,t/P[i].d,Math.min(1,t/.25,(P[i].d-t)/.2+.05))}
 id=requestAnimationFrame(giro);return via}
 
-function finita(){ripresa=false;viaggio={};attivo=null;ferma=null;premi(null);luci.s.style.opacity=luci.c.style.opacity=0;scena.classList.remove('in-scena','doppia');riposa();segna(9);ora.textContent='';
-if(corrente){var k=corrente,b=document.createElement('button');b.type='button';b.textContent=T('Rivedi');b.addEventListener('click',function(e){e.stopPropagation();apri(k)});if(!dopo.querySelector('.rivedi')){b.className='rivedi';dopo.insertBefore(b,dopo.lastChild)}var P=S[D[k]?DI[k]:k].p;ora.textContent=T(P[P.length-1].t)}
-if(!cambio)vai(vista==='s'?80:20)}
+function finita(){attivo=null;ferma=null;premi(null);scena.classList.remove('in-scena');riposa();segna(9);
+if(corrente&&!dopo.querySelector('.rivedi')){var k=corrente,b=document.createElement('button');b.type='button';b.className='rivedi';b.textContent=T('Rivedi');b.addEventListener('click',function(e){e.stopPropagation();apri(k)});dopo.insertBefore(b,dopo.lastChild)}}
 function apri(k){if(attivo===k){if(performance.now()-avvio>350)ferma();return}
-if(ferma){cambio=true;ferma();cambio=false}
+if(ferma)ferma();
 attivo=corrente=k;avvio=performance.now();accendi(null);dritta();premi(k);pannello(k);fila(k);
-scena.classList.add('fluido','in-scena','doppia');ripresa=true;luci.s.style.opacity=.62;luci.c.style.opacity=.5;
-ferma=recita(D[k]?DI[k]:k,finita);
+scena.classList.add('fluido','in-scena');ferma=recita(chiave(k),finita);
 var sr=spiega.getBoundingClientRect(),oltre=Math.min(sr.bottom-innerHeight+10,scena.getBoundingClientRect().top);if(oltre>0)scrollBy({top:oltre,behavior:fermo.matches?'auto':'smooth'})}
 function svuota(){if(ferma)ferma();corrente=null;pannello(null)}
 // i pulsanti degli scenari, nel pannello e nella barra dei telefoni
@@ -371,12 +337,12 @@ ORDINE.forEach(function(k){[scelte,barraS].forEach(function(g){var b=document.cr
 pannello(null);
 esplora.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse'||attivo)return;var q=e.target.closest('[data-k]');accendi(q?q.dataset.k:null)});
 esplora.addEventListener('pointerleave',function(){if(!attivo)accendi(null);dritta()});
-esplora.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||fermo.matches||attivo)return;scena.classList.add('fluido');scena.style.setProperty('--ry',(e.clientX/innerWidth-.5)*4+'deg');scena.style.setProperty('--rx',-(e.clientY/innerHeight-.35)*3+'deg')});
-addEventListener('resize',function(){if(!ferma)riposa();if(ferma&&Math.abs(innerWidth-larga)>40)ferma();larga=innerWidth});
+esplora.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||fermo.matches||attivo)return;scena.classList.add('fluido');scena.style.setProperty('--ry',(e.clientX/innerWidth-.5)*3+'deg');scena.style.setProperty('--rx',-(e.clientY/innerHeight-.35)*2.4+'deg')});
+addEventListener('resize',function(){if(ferma&&Math.abs(innerWidth-larga)>40)ferma();if(!ferma)riposa();larga=innerWidth});
 if('IntersectionObserver' in window)new IntersectionObserver(function(v){var via=!v[0].isIntersecting;scena.classList.toggle('ferma',via);if(via&&ferma)ferma()}).observe(scena);
-scena.addEventListener('click',function(e){var k=e.target.closest('[data-k]');if(k){apri(k.dataset.k);return}
-if(e.target===presa){if(attivo){if(performance.now()-avvio>350)ferma()}else if(spiega.dataset.aperto==='si')svuota()}});
+scena.addEventListener('click',function(e){var k=e.target.closest('[data-k]');if(k&&!(attivo&&k.classList.contains('zona'))){apri(k.dataset.k);return}
+if(esplora.contains(e.target)){if(attivo){if(performance.now()-avvio>350)ferma()}else if(spiega.dataset.aperto==='si')svuota()}});
 chiudi.addEventListener('click',svuota);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&spiega.dataset.aperto==='si')svuota()});
-riposa();metti(80);
+riposa();
 })();
