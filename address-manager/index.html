@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servizi · Address Manager, demo | ceolab</title>
+<meta name="description" content="Demo di HomeLab Address Manager, l'app di Andrea Ceol che raccoglie in una pagina gli indirizzi dei servizi di casa. Dati inventati.">
+<meta name="robots" content="noindex">
+<script>
+  // Prima del CSS, altrimenti la pagina lampeggia nel tema sbagliato.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('hl-theme'); } catch (e) {}
+    if (!t) t = 'dark';
+    // anteprima dentro la home: sempre scura e senza barra della demo
+    if (/[?&]anteprima/.test(location.search)) { t = 'dark'; document.documentElement.classList.add('anteprima'); }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/address-manager/css/app.css?v=1">
+</head>
+<body data-page="view">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 1-4.5L16 4.5 19.5 8l-11 11zM14 6.5 17.5 10"/></symbol>
+  <symbol id="i-host" viewBox="0 0 24 24"><path d="M4 4.5h16v6H4zM4 13.5h16v6H4zM7.5 7.5h.01M7.5 16.5h.01"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h6.5l2 2.5H21v10H3z"/></symbol>
+  <symbol id="i-system" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4H5v16h9M10 12h10M16.5 8.5 20 12l-3.5 3.5"/></symbol>
+  <symbol id="i-enter" viewBox="0 0 24 24"><path d="M10 4h9v16h-9M4 12h10M10.5 8.5 14 12l-3.5 3.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></symbol>
+  <symbol id="i-caret" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8L7 19l1.1-5.5L4 9.7 9.6 9z"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-del" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+</svg>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="app" class="is-admin">
+  <aside class="side">
+    <a class="brand" href="/address-manager/">
+      <span class="brand-name">Indirizzi</span>
+      <span class="brand-sub">I servizi<br>del mio HomeLab</span>
+    </a>
+    <nav class="nav" aria-label="Sezioni">
+      <a class="nav-btn active" href="/address-manager/" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><span>Servizi</span></a>
+      <a class="nav-btn" href="/address-manager/admin/"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span>Gestione</span></a>
+      <a class="nav-btn" href="/address-manager/hosts/"><svg class="i" aria-hidden="true"><use href="#i-host"/></svg><span>Host e porte</span></a>
+      <a class="nav-btn" href="/address-manager/system/"><svg class="i" aria-hidden="true"><use href="#i-system"/></svg><span>Sistema</span></a>
+    </nav>
+    <div class="side-cats js-cats" role="group" aria-label="Filtra per categoria"></div>
+    <div class="side-foot">
+      <span class="who">Amministratore</span>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Cambia tema chiaro o scuro" title="Tema chiaro / scuro"><svg class="i" aria-hidden="true"><use href="#i-theme"/></svg></button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="demo-bar">
+      <p><b>Demo con dati inventati.</b> Provate pure a cambiare tutto: le modifiche restano in questa scheda del browser.</p>
+      <button type="button" class="btn btn-sm" id="demo-reset">Ricomincia</button>
+      <a href="/#progetti">Torna a ceolab.it</a>
+    </div>
+<header class="verdict">
+  <h1 id="verdict">Servizi</h1>
+</header>
+
+<div class="toolbar">
+  <div class="search">
+    <input type="search" id="search" placeholder="Cerca nome, categoria o indirizzo" aria-label="Cerca un servizio">
+    <kbd>/</kbd>
+  </div>
+  <p class="hint" id="search-hint" hidden>Invio apre il primo risultato</p>
+</div>
+<div class="filters top-cats js-cats" role="group" aria-label="Filtra per categoria"></div>
+
+<section id="pinned" class="pinned" hidden>
+  <h2 class="col-title">In evidenza</h2>
+  <div class="cards" id="pinned-cards"></div>
+</section>
+
+<div class="board" id="board">
+  <section id="sec-internal">
+    <h2 class="col-title"><svg class="i" aria-hidden="true"><use href="#i-host"/></svg> Interni <span class="count" id="count-internal"></span></h2>
+    <div id="col-internal"></div>
+  </section>
+  <section id="sec-external">
+    <h2 class="col-title"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg> Esterni <span class="count" id="count-external"></span></h2>
+    <div id="col-external"></div>
+  </section>
+</div>
+<p class="empty" id="empty" hidden></p>
+  </main>
+</div>
+<script src="/address-manager/js/common.js?v=1"></script>
+<script src="/address-manager/js/demo.js?v=1"></script>
+<script src="/address-manager/js/viewer.js?v=1"></script>
+<script src="/anteprime/giro.js?v=2"></script>
+<script src="/address-manager/js/tour.js?v=1"></script>
+</body>
+</html>

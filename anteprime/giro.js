@@ -18,6 +18,8 @@ window.Giro = function (pos) {
   return {
     wait, visible,
     async move(x, y) { place(x, y); await wait(850); },
+    // segue la mano durante un trascinamento, senza ritardo
+    async follow(x, y) { dot.style.transitionDuration = '.05s'; place(x, y); await wait(40); dot.style.transitionDuration = '.75s'; },
     async press() { dot.firstChild.style.scale = '.78'; await wait(140); dot.firstChild.style.scale = ''; },
     async until(sel) {
       for (let i = 0; i < 40; i++) { const el = document.querySelector(sel); if (el) return el; await new Promise(r => setTimeout(r, 100)); }
